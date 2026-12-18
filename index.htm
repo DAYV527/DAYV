@@ -35,13 +35,11 @@ html{scroll-behavior:smooth}
 body{
   background-color:#F6F2E9;
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E"),
     radial-gradient(1100px 520px at 8% -8%, #FFFFFF 0%, rgba(255,255,255,0) 62%),
     radial-gradient(900px 460px at 100% 0%, #E8F4EC 0%, rgba(232,244,236,0) 58%),
     linear-gradient(180deg, #FAF7F0 0%, #EFE9DD 100%);
-  background-size:160px 160px, auto, auto, auto;
-  background-repeat:repeat, no-repeat, no-repeat, no-repeat;
-  background-attachment:fixed;
+  background-repeat:no-repeat, no-repeat, no-repeat;
+  background-attachment:scroll;
   color:var(--ink);
   font-family:'Plus Jakarta Sans',sans-serif;
   line-height:1.45;
@@ -72,9 +70,7 @@ img{max-width:100%}
 
 header{
   position:sticky;top:0;z-index:40;
-  background:rgba(251,248,242,.88);
-  backdrop-filter:blur(16px) saturate(120%);
-  -webkit-backdrop-filter:blur(16px) saturate(120%);
+  background:rgba(251,248,242,.97);
   border-bottom:1px solid rgba(227,220,207,.9);
   box-shadow:0 12px 28px -18px rgba(12,45,32,.35), 0 1px 0 #fff inset;
 }
@@ -228,24 +224,25 @@ h1.name{
   transform:translateY(-1px);
 }
 
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:18px;perspective:1200px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:18px}
 .card{
   position:relative;overflow:hidden;
   background:linear-gradient(180deg,#FFFFFF,#FBF8F1);
   border:1px solid rgba(227,220,207,.95);border-radius:20px;
   display:flex;flex-direction:column;
   box-shadow:var(--shadow-card);
-  transform:translateZ(0);
-  transition:transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s;
-  animation:cardIn .38s cubic-bezier(.2,.8,.2,1) both;
+  transition:transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s;
+  animation:cardIn .3s ease both;
+  content-visibility:auto;
+  contain-intrinsic-size: 320px 280px;
 }
 .card::after{
   content:"";position:absolute;top:0;left:-60%;width:38%;height:100%;
-  background:linear-gradient(90deg, transparent, rgba(255,255,255,.7), transparent);
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,.65), transparent);
   transform:skewX(-14deg);opacity:0;pointer-events:none;z-index:3;
-  transition:transform .8s ease, opacity .25s;
+  transition:transform .7s ease, opacity .25s;
 }
-.card:active{transform:scale(.992)}
+.card:active{transform:scale(.994)}
 
 .thumb{
   position:relative;aspect-ratio:16/10;overflow:hidden;
@@ -254,16 +251,17 @@ h1.name{
 }
 .thumb::before{
   content:"";position:absolute;left:12%;right:12%;bottom:9%;height:22%;border-radius:50%;
-  background:radial-gradient(ellipse at center, rgba(25,55,40,.26), rgba(25,55,40,0) 70%);
+  background:radial-gradient(ellipse at center, rgba(25,55,40,.24), rgba(25,55,40,0) 70%);
   filter:blur(4px);z-index:0;
 }
 .thumb img{
   position:relative;z-index:1;width:100%;height:100%;object-fit:contain;display:block;padding:6px;
-  filter:drop-shadow(0 16px 14px rgba(20,50,35,.22)) drop-shadow(0 2px 2px rgba(20,50,35,.12));
-  transition:transform .38s cubic-bezier(.2,.8,.2,1);
-  transform:translateY(-2px);
+  filter:drop-shadow(0 14px 12px rgba(20,50,35,.20));
+  transition:transform .35s cubic-bezier(.2,.8,.2,1);
 }
-.thumb img.photo{object-fit:cover;padding:0;filter:none}
+.thumb img.photo{
+  object-fit:cover;padding:0;filter:none;
+}
 .tag{
   position:absolute;top:10px;left:10px;z-index:2;
   background:linear-gradient(180deg,#FFFFFF,#F6F1E7);
@@ -317,7 +315,7 @@ h1.name{
 
 .qr-card{
   position:relative;overflow:hidden;
-  margin-top:38px;padding:22px;
+  margin-top:36px;padding:22px;
   background:linear-gradient(180deg,#FFFFFF,#FAF7F0);
   border:1px solid #E3DCCF;border-radius:20px;
   display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;
@@ -339,6 +337,53 @@ h1.name{
   box-shadow:0 14px 26px -14px rgba(15,40,30,.4), 0 1px 0 #fff inset;
 }
 .qr-box img{width:100%;height:100%;display:block}
+
+/* ===== SECCIÓN UBICACIÓN Y REDES ===== */
+.visit-card{
+  margin-top:20px;padding:22px;
+  background:linear-gradient(180deg,#FFFFFF,#FAF7F0);
+  border:1px solid #E3DCCF;border-radius:20px;
+  display:grid;grid-template-columns:1.25fr 1fr;gap:22px;
+  box-shadow:var(--shadow-panel);
+}
+.visit-card h3{font-family:'Fraunces',serif;font-size:20px;margin:2px 0 6px;text-shadow:0 1px 0 #fff}
+.visit-line{font-size:13px;color:var(--muted);margin-bottom:4px;font-weight:600}
+.visit-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.visit-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12.5px;font-weight:800;padding:9px 13px;border-radius:10px;text-decoration:none;
+  border:1px solid #E3DCCF;background:linear-gradient(180deg,#fff,#F5F0E6);color:var(--ink);
+  box-shadow:0 4px 0 #D8CDBB, 0 8px 14px -8px rgba(15,40,30,.25);
+  transform:translateY(-1px);transition:transform .08s, box-shadow .08s;
+}
+.visit-btn svg{width:16px;height:16px}
+.visit-btn.primary{
+  background:linear-gradient(180deg,#1F8A68,#0E5A43 65%,#0A4332);
+  color:#fff;border-color:#093B2C;
+  box-shadow:0 4px 0 #06291E, 0 8px 14px -6px rgba(14,90,67,.5);
+}
+.visit-btn.wa{
+  background:linear-gradient(180deg,#22C55E,#16A34A 65%,#0E7A36);
+  color:#fff;border-color:#0B6B30;
+  box-shadow:0 4px 0 #084F23, 0 8px 14px -6px rgba(22,163,74,.45);
+}
+.visit-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #D8CDBB}
+.visit-social{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px}
+.social-btn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:9px 12px;border-radius:12px;text-decoration:none;color:var(--ink);
+  font-size:12.5px;font-weight:800;
+  background:linear-gradient(180deg,#fff,#F5F0E6);border:1px solid #E3DCCF;
+  box-shadow:0 4px 0 #D8CDBB, 0 8px 12px -8px rgba(15,40,30,.22);
+  transition:transform .12s;
+}
+.social-btn svg{width:18px;height:18px}
+.social-btn:hover{transform:translateY(-2px)}
+.social-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #D8CDBB}
+.social-btn.ig svg{color:#C13584}
+.social-btn.fb svg{color:#1877F2}
+.social-btn.tt svg{color:#111}
+.social-btn.wa svg{color:#16A34A}
 
 .sell-box{
   margin-top:20px;border-radius:18px;padding:20px;color:#fff;
@@ -372,10 +417,6 @@ h1.name{
   border:1px solid rgba(255,255,255,.12);
   box-shadow:0 20px 40px -12px rgba(0,0,0,.55), 0 1px 0 rgba(255,255,255,.14) inset, 0 -4px 10px rgba(0,0,0,.35) inset;
 }
-.bottombar::before{
-  content:"";position:absolute;left:14px;right:14px;top:1px;height:1px;
-  background:linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
-}
 .bottombar small{display:block;font-size:11px;color:#B9CCC3}
 .bottombar b{font-size:16.5px}
 .bottombar button{
@@ -388,15 +429,15 @@ h1.name{
 .bottombar button:active{transform:translateY(3px);box-shadow:0 2px 0 #06291E}
 
 .overlay{
-  position:fixed;inset:0;background:rgba(12,26,20,.52);backdrop-filter:blur(3px);
-  z-index:60;opacity:0;pointer-events:none;transition:opacity .22s;
+  position:fixed;inset:0;background:rgba(12,26,20,.52);
+  z-index:60;opacity:0;pointer-events:none;transition:opacity .2s;
 }
 .overlay.open{opacity:1;pointer-events:auto}
 
 .drawer{
   position:fixed;top:0;right:0;height:100%;width:100%;max-width:460px;z-index:70;
   background:linear-gradient(180deg,#FFFFFF,#FAF7F0);
-  transform:translateX(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);
+  transform:translateX(100%);transition:transform .26s cubic-bezier(.2,.8,.2,1);
   display:flex;flex-direction:column;
   box-shadow:-30px 0 80px rgba(8,30,20,.35), -1px 0 0 rgba(255,255,255,.6) inset;
 }
@@ -429,14 +470,6 @@ h1.name{
   border:1.5px dashed var(--line);border-radius:14px;
   background:linear-gradient(180deg,#FFFEFA,#F7F3EA);
 }
-.empty-btn{
-  display:inline-flex;margin-top:12px;padding:10px 16px;border-radius:11px;font-weight:800;font-size:13px;
-  background:linear-gradient(180deg,#22372E,#0F1E18);color:#fff;
-  box-shadow:0 5px 0 #06100C, 0 8px 14px -6px rgba(0,0,0,.4), 0 1px 0 rgba(255,255,255,.16) inset;
-  transform:translateY(-1px);
-}
-.empty-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #06100C}
-
 .c-item{
   display:flex;justify-content:space-between;align-items:center;gap:10px;
   background:linear-gradient(180deg,#FFFFFF,#F9F5EC);
@@ -577,31 +610,30 @@ h1.name{
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 @keyframes cardIn{
-  from{opacity:0;transform:translateY(10px) scale(.985)}
-  to{opacity:1;transform:translateY(0) scale(1)}
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
 }
 
 @media (hover:hover) and (pointer:fine){
   .card:hover{
-    transform:translateY(-8px) rotateX(3deg) rotateY(-3deg) scale(1.012);
-    box-shadow:0 34px 54px -26px rgba(12,45,32,.5), 0 10px 20px -10px rgba(12,45,32,.18), 0 1px 0 #fff inset;
+    transform:translateY(-6px) scale(1.008);
+    box-shadow:0 30px 50px -26px rgba(12,45,32,.5), 0 10px 20px -10px rgba(12,45,32,.18), 0 1px 0 #fff inset;
   }
-  .card:hover .thumb img{transform:translateY(-6px) scale(1.045) rotate(-1deg)}
-  .card:hover .thumb img.photo{transform:translateY(-4px) scale(1.035)}
-  .card:hover::after{transform:translateX(360%) skewX(-14deg);opacity:.35}
+  .card:hover .thumb img{transform:scale(1.045)}
+  .card:hover::after{transform:translateX(360%) skewX(-14deg);opacity:.32}
 }
 
 @media(max-width:720px){
   .hero{grid-template-columns:1fr;padding:19px}
   .hero-orb{width:320px;height:320px;right:-120px;top:-120px}
-  .qr-card{grid-template-columns:1fr;text-align:center;justify-items:center}
-  .qr-links{justify-content:center}
+  .qr-card,.visit-card{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .qr-links,.visit-actions,.visit-social{justify-content:center}
   .modes{gap:6px;padding:5px}
   .mode{font-size:12px;padding:9px 4px}
   h1.name{font-size:18px}
   .meta{font-size:11.5px}
   .logo{width:46px;height:46px;border-radius:14px}
-  .grid{perspective:none;gap:15px}
+  .grid{gap:15px}
   .card{animation:none}
   .drink-item{padding:8px 9px}
 }
@@ -687,6 +719,21 @@ h1.name{
 
   <section class="grid" id="grid"></section>
 
+  <!-- UBICACIÓN Y REDES -->
+  <section class="visit-card" id="visitCard">
+    <div>
+      <div class="f-title">Ubicación y contacto</div>
+      <h3 id="visitNombre">Restaurante</h3>
+      <p class="visit-line" id="visitDir"></p>
+      <p class="visit-line" id="visitHorario"></p>
+      <div class="visit-actions" id="visitActions"></div>
+    </div>
+    <div>
+      <div class="f-title">Síguenos</div>
+      <div class="visit-social" id="visitSocial"></div>
+    </div>
+  </section>
+
   <section class="qr-card" id="qr">
     <div>
       <div class="f-title" style="margin-bottom:4px">Prueba en tu celular</div>
@@ -695,7 +742,7 @@ h1.name{
       <div class="qr-links" id="qrLinks"></div>
     </div>
     <div class="qr-box">
-      <img id="qrImg" alt="QR Mesa 5">
+      <img id="qrImg" alt="QR Mesa 5" loading="lazy">
     </div>
   </section>
 
@@ -748,10 +795,12 @@ h1.name{
 /* =========================================================
    DAYV — Menú digital multi-cliente
    Paleta: Pino Esmeralda + Oro Champagne + Marfil
+   + Fotos reales optimizadas + Ubicación y redes
    ========================================================= */
 
 function svg(s){ return "data:image/svg+xml;utf8," + encodeURIComponent(s.trim()); }
 
+/* Ilustraciones internas (se usan si no hay foto o si una URL falla) */
 var IMGS = {
   pino: svg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250"><rect width="400" height="250" fill="#F6EFE5"/><ellipse cx="200" cy="210" rx="145" ry="22" fill="#D8C8B4"/><path d="M88 165C82 95 135 62 200 62s118 33 112 103c-5 32-55 42-112 42s-107-10-112-42z" fill="#D98A2B" stroke="#8A4B10" stroke-width="3"/><path d="M104 148c26-42 62-58 100-58s72 16 94 52c-24-24-56-36-94-36s-70 14-100 42z" fill="#FFE2A6" opacity=".75"/><path d="M92 162c28 16 66 18 108 18s80-2 108-18" fill="none" stroke="#8A4B10" stroke-width="3"/><path d="M168 44c-5-12 8-18 4-30M200 40c-5-14 8-20 4-32M232 44c-5-12 8-18 4-30" stroke="#B8A793" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="322" cy="112" r="22" fill="#B91C1C"/><circle cx="322" cy="112" r="15" fill="#DC2626"/><circle cx="318" cy="108" r="3" fill="#FCA5A5"/></svg>`),
   queso: svg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250"><rect width="400" height="250" fill="#F7F1E7"/><ellipse cx="200" cy="210" rx="140" ry="22" fill="#D8C8B4"/><path d="M108 152c-2-52 34-84 82-82 46 2 86 32 90 82-30 34-142 34-172 0z" fill="#E0A040" stroke="#8A4B10" stroke-width="3"/><path d="M146 106c24 28 72 28 96 0-16-10-80-10-96 0z" fill="#FACC15"/><path d="M180 122c-6 20-14 34-20 48M205 124c5 22 11 36 17 50" stroke="#FDE047" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M120 146c30 18 80 20 132 10" fill="none" stroke="#8A4B10" stroke-width="2.5" stroke-dasharray="6 5"/></svg>`),
@@ -767,7 +816,19 @@ var IMGS = {
   kuchen: svg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250"><rect width="400" height="250" fill="#F7F0E6"/><ellipse cx="200" cy="210" rx="138" ry="20" fill="#BFA88D"/><ellipse cx="200" cy="184" rx="122" ry="24" fill="#FFFDF9" stroke="#DFCEB8" stroke-width="3"/><path d="M112 172l92-84 102 84-102 26z" fill="#D99B3E" stroke="#854D0E" stroke-width="3"/><path d="M142 164l62-56 72 56-72 20z" fill="#EAB308"/><path d="M154 158h88M168 144h66M182 130h38" stroke="#A16207" stroke-width="3.5" stroke-linecap="round" opacity=".65"/></svg>`)
 };
 
+/* Fallback neutro para fotos reales que no carguen (nunca imagen rota) */
+window.__FBPHOTO = svg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250"><rect width="400" height="250" fill="#F3EEE4"/><ellipse cx="200" cy="165" rx="92" ry="60" fill="#FFFDF8" stroke="#DCD2C2" stroke-width="4"/><ellipse cx="200" cy="165" rx="62" ry="38" fill="none" stroke="#E8DFD0" stroke-width="3"/><path d="M102 70v80M96 70v34M108 70v34M102 110v70" stroke="#B9AD9B" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M302 70c-14 20-18 44-6 62v68M296 70v62" stroke="#B9AD9B" stroke-width="5" stroke-linecap="round" fill="none"/></svg>`);
 window.__FB = IMGS.pino;
+
+/* Iconos para ubicación y redes */
+var ICONS = {
+  pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>',
+  phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>',
+  wa: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.8.37-.27.3-1.03 1.02-1.03 2.48 0 1.46 1.06 2.87 1.21 3.07.15.2 2.1 3.2 5.08 4.49.7.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.58-.35M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41z"/></svg>',
+  ig: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
+  fb: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V5h-3c-2.2 0-4 1.8-4 4v2H8v4h2v6h4v-6h2.5l.5-4H14V9.5c0-.3.2-.5.5-.5z"/></svg>',
+  tt: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8c.9.7 2 1.2 3.2 1.2v3.1c-1.9 0-3.6-.7-5-1.8v6.2c0 3-2.4 5.5-5.4 5.5S4 17.5 4 14.5s2.4-5.5 5.4-5.5c.4 0 .8 0 1.2.1v3.2c-.4-.1-.8-.2-1.2-.2-1.3 0-2.4 1.1-2.4 2.4s1.1 2.4 2.4 2.4 2.4-1.1 2.4-2.4V2h3c.1 1.5.7 2.9 1.8 3.8z"/></svg>'
+};
 
 var DEFAULT_DEMO = {
   esDemo: true,
@@ -775,25 +836,15 @@ var DEFAULT_DEMO = {
   subtitulo: "Cocina chilena casera",
   direccion: "Av. Providencia 1234, Santiago",
   horario: "12:00 a 23:00",
+  ciudad: "Santiago, Chile",
+  telefono: "+56932958468",
   whatsapp: "56932958468",
   logoLetra: "E",
   despacho: 2500,
   despachoGratisDesde: 15000,
   mesasDefault: 10,
-  menu: [
-    {id:1, cat:"Entradas", name:"Empanada de pino", desc:"Carne de vacuno picada, cebolla, huevo, aceituna y pasas. Horneada al momento.", price:2500, tag:"Más pedido", hot:true, img:"pino"},
-    {id:2, cat:"Entradas", name:"Empanada de queso", desc:"Queso mantecoso derretido en masa tradicional horneada.", price:2300, img:"queso"},
-    {id:3, cat:"Entradas", name:"Sopaipillas con pebre", desc:"4 sopaipillas de zapallo crujientes con pebre casero.", price:2200, tag:"Casero", img:"sopa"},
-    {id:4, cat:"Principales", name:"Completo italiano", desc:"Vienesa premium, palta, tomate en cubos y mayonesa casera en pan amasado.", price:3200, tag:"Favorito", hot:true, img:"completo"},
-    {id:5, cat:"Principales", name:"Cazuela de vacuno", desc:"Caldo casero con carne, papa, zapallo, choclo, arroz y cilantro.", price:6900, img:"cazuela"},
-    {id:6, cat:"Principales", name:"Lomo a lo pobre", desc:"Lomo a la plancha, papas fritas doradas, cebolla caramelizada y 2 huevos.", price:8900, tag:"Recomendado", img:"lomo"},
-    {id:7, cat:"Principales", name:"Pastel de choclo", desc:"Pino de carne y pollo, aceituna, huevo duro y cubierta dorada de choclo.", price:7200, img:"pastel"},
-    {id:8, cat:"Bebidas", name:"Bebida en lata", desc:"Lata 350 ml bien helada: Coca-Cola, Sprite, Fanta o Bilz.", price:1500, img:"bebida"},
-    {id:9, cat:"Bebidas", name:"Mote con huesillo", desc:"Vaso grande bien helado con mote de trigo y huesillos en su jugo.", price:2000, tag:"Tradicional", img:"mote"},
-    {id:10, cat:"Bebidas", name:"Jugo natural", desc:"Vaso 350 ml: frambuesa, frutilla, mango o chirimoya.", price:2400, img:"jugo"},
-    {id:11, cat:"Postres", name:"Leche asada", desc:"Porción casera con caramelo tradicional y textura cremosa.", price:2200, img:"leche"},
-    {id:12, cat:"Postres", name:"Kuchen de manzana", desc:"Masa quebrada dulce, manzanas con canela y azúcar flor.", price:2800, img:"kuchen"}
-  ]
+  redes: {},
+  menu: []
 };
 
 /* ===== ESTADO GLOBAL ===== */
@@ -807,578 +858,3 @@ var STORAGE_KEY = "dayv_state_demo";
 var SEQ_KEY = "dayv_seq_demo";
 var mode = "retiro";
 var mesa = "5";
-var cat = "Todos";
-var q = "";
-var cart = {};
-var payMethod = "efectivo";
-var payWith = "";
-var note = "";
-var client = {name:"", tel:"", dir:"", ref:""};
-var orderNumber = 1;
-var sending = false;
-var started = false;
-var params = new URLSearchParams(location.search);
-
-function $(id){ return document.getElementById(id); }
-function clp(n){ return "$" + Math.round(n).toLocaleString("es-CL"); }
-
-function toast(msg){
-  var t = $("toast");
-  if(!t) return;
-  t.textContent = msg;
-  t.classList.add("show");
-  clearTimeout(window._tt);
-  window._tt = setTimeout(function(){ t.classList.remove("show"); }, 2200);
-}
-
-function resolveImg(raw){
-  if(typeof raw !== "string") return IMGS.pino;
-  var v = raw.trim();
-  if(!v) return IMGS.pino;
-  if(/^(https?:\/\/|data:|\.\/|img\/|\/)/i.test(v)) return v;
-  return IMGS[v] || IMGS.pino;
-}
-
-/* ===== NÚMERO DE PEDIDO SECUENCIAL DIARIO ===== */
-function todayStr(){
-  var d = new Date();
-  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
-}
-function getNextOrderNumber(){
-  try{
-    var raw = JSON.parse(localStorage.getItem(SEQ_KEY) || "{}");
-    if(raw && raw.date === todayStr() && typeof raw.n === "number") return raw.n + 1;
-    return 1;
-  }catch(e){ return 1; }
-}
-function saveOrderNumber(n){
-  try{
-    localStorage.setItem(SEQ_KEY, JSON.stringify({ date: todayStr(), n: n }));
-  }catch(e){}
-}
-
-/* ===== PERSISTENCIA DEL CARRITO ===== */
-function cleanCart(){
-  Object.keys(cart).forEach(function(id){
-    if(!MENU.some(function(p){ return p.id === Number(id); })) delete cart[id];
-  });
-}
-
-function saveState(){
-  try{
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({
-      mode: mode, mesa: mesa, cart: cart, payMethod: payMethod,
-      payWith: payWith, note: note, client: client
-    }));
-  }catch(e){}
-}
-
-function loadState(){
-  try{
-    var raw = localStorage.getItem(STORAGE_KEY);
-    if(!raw) return;
-    var d = JSON.parse(raw);
-    if(d && typeof d === "object"){
-      if(d.mode) mode = d.mode;
-      if(d.mesa) mesa = String(d.mesa);
-      if(d.cart && typeof d.cart === "object") cart = d.cart;
-      if(d.payMethod) payMethod = d.payMethod;
-      if(typeof d.payWith === "string") payWith = d.payWith;
-      if(typeof d.note === "string") note = d.note;
-      if(d.client) client = Object.assign({name:"",tel:"",dir:"",ref:""}, d.client);
-    }
-  }catch(e){}
-  cleanCart();
-}
-
-function readURL(){
-  if(params.get("mesa")){
-    mode = "mesa";
-    mesa = params.get("mesa");
-  } else if(["retiro","domicilio","mesa"].indexOf(params.get("modo")) >= 0){
-    mode = params.get("modo");
-    if(mode === "mesa") mesa = String(CFG.mesaDefault || 5);
-  }
-}
-
-function setMode(m){ mode = m; saveState(); render(); }
-
-function changeTable(){
-  var v = prompt("Número de mesa:", mesa);
-  if(v && v.trim()){
-    mesa = v.trim();
-    saveState();
-    render();
-    toast("Mesa cambiada a " + mesa);
-  }
-}
-
-function setCat(c){ cat = c; renderCats(); renderGrid(); }
-function setSearch(v){ q = v.toLowerCase().trim(); renderGrid(); }
-function setPay(p){ payMethod = p; saveState(); renderCart(); renderSummary(); }
-
-function clearCart(){
-  if(!itemCount()) return;
-  if(confirm("¿Vaciar el pedido actual?")){
-    cart = {};
-    note = "";
-    payWith = "";
-    saveState();
-    render();
-    toast("Pedido vaciado");
-  }
-}
-
-function renderHeaderYTextos(){
-  var letra = (CFG.logoLetra || CFG.nombre || "D").trim().charAt(0).toUpperCase();
-  $("logoBox").innerHTML = `
-    <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#1B7A5C"/>
-          <stop offset="100%" stop-color="#C69A45"/>
-        </linearGradient>
-      </defs>
-      <rect width="64" height="64" rx="15" fill="url(#lg)"/>
-      <text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" font-family="Fraunces, serif" font-size="34" font-weight="800" fill="#fff">${letra}</text>
-    </svg>`;
-
-  document.title = (CFG.nombre || "Menú") + " — Menú Digital";
-  $("nombreLocal").textContent = CFG.nombre || "Restaurante";
-  $("heroTitle").textContent = (CFG.nombre || "Restaurante") + ": pide directo a nuestro WhatsApp.";
-  $("heroSub").textContent = (CFG.subtitulo || "Cocina casera") + ". Elige comer aquí, retiro o domicilio.";
-  $("statDespacho").textContent = clp(DELIVERY_COST);
-  $("statDespachoSub").textContent = "Despacho (gratis +" + clp(FREE_DELIVERY) + ")";
-  $("footLocal").innerHTML = "<strong>" + (CFG.nombre || "Restaurante") + "</strong> · " +
-    (CFG.direccion || "Santiago") + " · " + (CFG.horario || "12:00 a 23:00");
-
-  var esDemo = (CFG.esDemo !== undefined) ? !!CFG.esDemo : (slug === "demo");
-  $("topbar").style.display = esDemo ? "flex" : "none";
-  $("sellBox").style.display = esDemo ? "flex" : "none";
-}
-
-function renderCats(){
-  var list = ["Todos", ...new Set(MENU.map(function(x){ return x.cat; }))];
-  $("cats").innerHTML = list.map(function(c){
-    return '<button class="cat ' + (c === cat ? 'active' : '') + '" onclick="setCat(\'' + c + '\')">' + c + '</button>';
-  }).join("");
-}
-
-function filtered(){
-  return MENU.filter(function(p){
-    var okC = cat === "Todos" || p.cat === cat;
-    var okQ = !q || (p.name + " " + p.desc + " " + p.cat).toLowerCase().indexOf(q) >= 0;
-    return okC && okQ;
-  });
-}
-
-function renderGrid(){
-  var list = filtered();
-  if(!list.length){
-    $("grid").innerHTML = '<div class="empty" style="grid-column:1/-1">No hay platos para "' + q + '".</div>';
-    return;
-  }
-  $("grid").innerHTML = list.map(function(p){
-    var n = cart[p.id] || 0;
-    var act = n > 0
-      ? '<div class="stepper"><button onclick="changeQty(' + p.id + ',-1)">−</button><span>' + n + '</span><button onclick="changeQty(' + p.id + ',+1)">+</button></div>'
-      : '<button class="add" onclick="addItem(' + p.id + ')">+ Añadir</button>';
-    return `
-      <article class="card">
-        <div class="thumb">
-          ${p.tag ? '<span class="tag ' + (p.hot ? 'hot' : '') + '">' + p.tag + '</span>' : ""}
-          <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.src=window.__FB">
-        </div>
-        <div class="body">
-          <div class="cat-mini">${p.cat}</div>
-          <h3>${p.name}</h3>
-          <p class="desc">${p.desc}</p>
-          <div class="row">
-            <span class="price">${clp(p.price)}</span>
-            ${act}
-          </div>
-        </div>
-      </article>`;
-  }).join("");
-}
-
-function addItem(id){
-  cart[id] = (cart[id] || 0) + 1;
-  var p = MENU.find(function(x){ return x.id === id; });
-  if(p) toast(p.name + " añadido");
-  saveState();
-  render();
-}
-
-function changeQty(id, d){
-  if(!cart[id]) return;
-  cart[id] += d;
-  if(cart[id] <= 0) delete cart[id];
-  saveState();
-  render();
-}
-
-function validEntries(){
-  return Object.entries(cart).filter(function(entry){
-    return MENU.some(function(p){ return p.id === Number(entry[0]); });
-  });
-}
-
-function subtotal(){
-  return validEntries().reduce(function(s, entry){
-    var p = MENU.find(function(x){ return x.id === Number(entry[0]); });
-    return s + (p ? p.price * entry[1] : 0);
-  }, 0);
-}
-
-function delivery(){
-  if(mode !== "domicilio") return 0;
-  return subtotal() >= FREE_DELIVERY ? 0 : DELIVERY_COST;
-}
-
-function itemCount(){
-  return validEntries().reduce(function(a, entry){ return a + entry[1]; }, 0);
-}
-
-function saveInputs(){
-  if($("f-mesa")) mesa = $("f-mesa").value;
-  if($("f-name")) client.name = $("f-name").value;
-  if($("f-tel")) client.tel = $("f-tel").value;
-  if($("f-dir")) client.dir = $("f-dir").value;
-  if($("f-ref")) client.ref = $("f-ref").value;
-  if($("f-note")) note = $("f-note").value;
-  if($("f-cash")) payWith = $("f-cash").value;
-  saveState();
-}
-
-function renderCart(){
-  var entries = validEntries();
-  var html = "";
-
-  if(!entries.length){
-    html += '<div class="empty">Tu pedido está vacío.<br>Añade platos del menú para empezar.</div>';
-  } else {
-    html += entries.map(function(entry){
-      var id = entry[0], n = entry[1];
-      var p = MENU.find(function(x){ return x.id === Number(id); });
-      return `
-        <div class="c-item">
-          <div class="c-left">
-            <img src="${p.img}" alt="${p.name}" onerror="this.onerror=null;this.src=window.__FB">
-            <div>
-              <div class="c-name">${p.name}</div>
-              <div class="c-sub">${clp(p.price)} c/u · ${clp(p.price * n)}</div>
-            </div>
-          </div>
-          <div class="q-box">
-            <button onclick="changeQty(${p.id},-1)">−</button>
-            <b>${n}</b>
-            <button onclick="changeQty(${p.id},+1)">+</button>
-          </div>
-        </div>`;
-    }).join("");
-  }
-
-  // ==== Bebidas sugeridas en el checkout ====
-  var bebidas = MENU.filter(function(p){
-    return /bebida/i.test(p.cat) || /(bebida|jugo|mote|agua|lata|gaseosa)/i.test(p.name);
-  });
-  if(bebidas.length){
-    html += '<div class="drinks-box">' +
-      '<div class="f-title">¿Agregar una bebida?</div>' +
-      '<div class="drinks-list">' +
-      bebidas.map(function(b){
-        var n = cart[b.id] || 0;
-        return '<div class="drink-item">' +
-          '<div class="drink-info"><span class="drink-name">' + b.name + '</span><span class="drink-price">' + clp(b.price) + '</span></div>' +
-          (n > 0
-            ? '<div class="q-box"><button onclick="changeQty(' + b.id + ',-1)">−</button><b>' + n + '</b><button onclick="changeQty(' + b.id + ',+1)">+</button></div>'
-            : '<button class="drink-add" onclick="addItem(' + b.id + ')">+ Agregar</button>') +
-        '</div>';
-      }).join("") +
-      '</div></div>';
-  }
-
-  html += '<div class="f-sec">';
-
-  if(mode === "mesa"){
-    html += '<div class="f-title">Comer aquí</div>' +
-      '<div class="field"><label>Número de mesa *</label><input id="f-mesa" value="' + mesa + '" oninput="saveInputs()"></div>';
-  } else if(mode === "retiro"){
-    html += '<div class="f-title">Datos para Retiro</div>' +
-      '<div class="field"><label>Nombre *</label><input id="f-name" value="' + client.name + '" oninput="saveInputs()" placeholder="Ej: Juan Pérez"></div>' +
-      '<div class="field"><label>Teléfono *</label><input id="f-tel" type="tel" value="' + client.tel + '" oninput="saveInputs()" placeholder="Ej: 9 1234 5678"></div>';
-  } else {
-    html += '<div class="f-title">Datos para Domicilio</div>' +
-      '<div class="field"><label>Nombre *</label><input id="f-name" value="' + client.name + '" oninput="saveInputs()" placeholder="Ej: Juan Pérez"></div>' +
-      '<div class="field"><label>Teléfono *</label><input id="f-tel" type="tel" value="' + client.tel + '" oninput="saveInputs()" placeholder="Ej: 9 1234 5678"></div>' +
-      '<div class="field"><label>Dirección *</label><input id="f-dir" value="' + client.dir + '" oninput="saveInputs()" placeholder="Calle, número, depto"></div>' +
-      '<div class="field"><label>Referencia (opcional)</label><input id="f-ref" value="' + client.ref + '" oninput="saveInputs()" placeholder="Ej: frente al banco"></div>';
-  }
-
-  html += '<div class="f-title" style="margin-top:4px">Método de pago</div>' +
-    '<div class="pay-grid">' +
-    '<button type="button" class="pay ' + (payMethod === 'efectivo' ? 'active' : '') + '" onclick="setPay(\'efectivo\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>Efectivo</button>' +
-    '<button type="button" class="pay ' + (payMethod === 'tarjeta' ? 'active' : '') + '" onclick="setPay(\'tarjeta\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>Tarjeta</button>' +
-    '<button type="button" class="pay ' + (payMethod === 'transferencia' ? 'active' : '') + '" onclick="setPay(\'transferencia\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h18M5 6h14M4 14h16v4H4z"/></svg>Transfer.</button>' +
-    '</div>';
-
-  if(payMethod === "efectivo"){
-    html += '<div class="pay-note"><label>¿Con cuánto pagas? (opcional)</label><input id="f-cash" type="number" inputmode="numeric" value="' + payWith + '" oninput="saveInputs()" placeholder="Ej: 10000"></div>';
-  } else if(payMethod === "tarjeta"){
-    html += '<div class="pay-note">Aceptamos Redcompra, débito y crédito con POS al recibir o retirar.</div>';
-  } else {
-    html += '<div class="pay-note">Te enviamos los datos bancarios por WhatsApp al confirmar.</div>';
-  }
-
-  html += '<div class="field" style="margin-top:4px"><label>Nota para la cocina (opcional)</label><textarea id="f-note" oninput="saveInputs()" placeholder="Ej: sin mayo, extra palta">' + note + '</textarea></div>' +
-    '<div class="err-msg" id="err"></div>' +
-    '</div>';
-
-  $("drawerBody").innerHTML = html;
-}
-
-function renderSummary(){
-  var sub = subtotal();
-  var del = delivery();
-  var tot = sub + del;
-  var delTxt = mode !== "domicilio" ? "No aplica" : (del === 0 ? "Gratis" : clp(del));
-
-  $("summary").innerHTML =
-    '<div class="s-row"><span>Subtotal</span><span>' + clp(sub) + '</span></div>' +
-    '<div class="s-row"><span>Despacho</span><span>' + delTxt + '</span></div>' +
-    '<div class="s-row total"><span>Total</span><span>' + clp(tot) + '</span></div>';
-}
-
-function render(){
-  ["mesa", "retiro", "domicilio"].forEach(function(m){
-    var el = $("m-" + m);
-    if(el) el.classList.toggle("active", mode === m);
-  });
-
-  if(mode === "mesa"){
-    $("mesaTip").style.display = "flex";
-    $("mesaTxt").textContent = "Mesa " + mesa;
-    $("subMeta").textContent = "★ 4.9 · Comer aquí · Mesa " + mesa;
-  } else {
-    $("mesaTip").style.display = "none";
-    $("subMeta").textContent = mode === "domicilio"
-      ? "★ 4.9 · Domicilio 30–45 min"
-      : "★ 4.9 · Retiro 15–20 min";
-  }
-
-  var cnt = itemCount();
-  var tot = subtotal() + delivery();
-  $("countBadge").textContent = cnt;
-  $("barInfo").textContent = cnt === 1 ? "1 producto" : cnt + " productos";
-  $("barTotal").textContent = clp(tot);
-  $("orderCodeLabel").textContent = "Pedido #" + orderNumber;
-  $("clearBtn").style.visibility = cnt ? "visible" : "hidden";
-  $("waBtn").disabled = cnt === 0 || sending;
-
-  renderGrid();
-  renderCart();
-  renderSummary();
-  saveState();
-}
-
-function openCart(v){
-  $("overlay").classList.toggle("open", v);
-  $("drawer").classList.toggle("open", v);
-}
-
-function showErr(msg, ids){
-  var e = $("err");
-  if(e){
-    e.textContent = msg;
-    e.classList.add("show");
-  }
-  (ids || []).forEach(function(id){
-    if($(id)) $(id).classList.add("err");
-  });
-}
-
-function sendOrder(){
-  if(!itemCount() || sending) return;
-  var sentNumber = orderNumber;
-
-  if($("err")) $("err").classList.remove("show");
-  ["f-name", "f-tel", "f-dir", "f-mesa"].forEach(function(id){
-    if($(id)) $(id).classList.remove("err");
-  });
-
-  var items = validEntries().map(function(entry){
-    var id = entry[0], n = entry[1];
-    var p = MENU.find(function(x){ return x.id === Number(id); });
-    return "• " + n + "x " + p.name + " — " + clp(p.price * n);
-  }).join("\n");
-
-  var sub = subtotal();
-  var del = delivery();
-  var tot = sub + del;
-
-  var head = "";
-  var datos = "";
-
-  if(mode === "mesa"){
-    var mV = $("f-mesa") ? $("f-mesa").value.trim() : mesa;
-    if(!mV){
-      showErr("Indica tu número de mesa.", ["f-mesa"]);
-      return;
-    }
-    head = "*NUEVO PEDIDO #" + sentNumber + "*\n*Modo:* Comer aquí (Mesa " + mV + ")";
-  } else if(mode === "retiro"){
-    var nm = $("f-name") ? $("f-name").value.trim() : "";
-    var tl = $("f-tel") ? $("f-tel").value.trim() : "";
-    if(!nm || !tl){
-      showErr("Completa nombre y teléfono para retiro.", ["f-name", "f-tel"]);
-      return;
-    }
-    if(tl.replace(/\D/g, "").length < 8){
-      showErr("Revisa el teléfono (mínimo 8 dígitos).", ["f-tel"]);
-      return;
-    }
-    head = "*NUEVO PEDIDO #" + sentNumber + "*\n*Modo:* Retiro en local";
-    datos = "*Cliente:* " + nm + "\n*Teléfono:* " + tl;
-  } else {
-    var nm = $("f-name") ? $("f-name").value.trim() : "";
-    var tl = $("f-tel") ? $("f-tel").value.trim() : "";
-    var dr = $("f-dir") ? $("f-dir").value.trim() : "";
-    var rf = $("f-ref") ? $("f-ref").value.trim() : "";
-    if(!nm || !tl || !dr){
-      showErr("Completa nombre, teléfono y dirección.", ["f-name", "f-tel", "f-dir"]);
-      return;
-    }
-    if(tl.replace(/\D/g, "").length < 8){
-      showErr("Revisa el teléfono (mínimo 8 dígitos).", ["f-tel"]);
-      return;
-    }
-    head = "*NUEVO PEDIDO #" + sentNumber + "*\n*Modo:* Domicilio";
-    datos = "*Cliente:* " + nm + "\n*Teléfono:* " + tl + "\n*Dirección:* " + dr + (rf ? "\n*Referencia:* " + rf : "");
-  }
-
-  var payTxt = {
-    efectivo: "Efectivo",
-    tarjeta: "Débito / Crédito (POS)",
-    transferencia: "Transferencia bancaria"
-  }[payMethod];
-
-  var payLine = "*Pago:* " + payTxt;
-  var cash = $("f-cash") ? $("f-cash").value : "";
-  if(payMethod === "efectivo" && cash && Number(cash) > 0){
-    var vuelto = Number(cash) - tot;
-    payLine += " (Paga con " + clp(Number(cash)) + (vuelto >= 0 ? ", vuelto " + clp(vuelto) : "") + ")";
-  }
-
-  var nta = $("f-note") ? $("f-note").value.trim() : "";
-  var delLine = mode === "domicilio" ? "*Despacho:* " + (del === 0 ? "Gratis" : clp(del)) : "";
-
-  var msg = [
-    head, datos, "",
-    "*Detalle:*", items, "",
-    "*Subtotal:* " + clp(sub),
-    delLine,
-    "*Total a pagar:* " + clp(tot),
-    payLine,
-    nta ? "\n*Nota cocina:* " + nta : ""
-  ].filter(Boolean).join("\n");
-
-  sending = true;
-  $("waBtn").disabled = true;
-  $("waBtn").textContent = "Abriendo WhatsApp...";
-  toast("Abriendo WhatsApp...");
-
-  setTimeout(function(){
-    window.open("https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent(msg), "_blank");
-
-    // Guardar el número usado y preparar el siguiente
-    saveOrderNumber(sentNumber);
-    orderNumber = getNextOrderNumber();
-
-    // Vaciar el carrito automáticamente (mantiene modo y mesa)
-    cart = {};
-    note = "";
-    payWith = "";
-    client = {name:"", tel:"", dir:"", ref:""};
-
-    sending = false;
-    $("waBtn").disabled = false;
-    $("waBtn").textContent = "Enviar pedido por WhatsApp";
-
-    render();
-    toast("Pedido #" + sentNumber + " enviado. Carrito vaciado.");
-    openCart(false);
-  }, 150);
-}
-
-function renderQR(){
-  var base = location.origin + location.pathname;
-  var qParam = slug !== "demo" ? "?c=" + slug + "&" : "?";
-  var urlMesa5 = base + qParam + "mesa=5";
-
-  $("qrImg").src = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=" + encodeURIComponent(urlMesa5);
-
-  var links = [1, 5].map(function(n){
-    return '<a href="?' + (slug !== "demo" ? "c=" + slug + "&" : "") + 'mesa=' + n + '">?mesa=' + n + '</a>';
-  }).join("")
-    + '<a href="?' + (slug !== "demo" ? "c=" + slug + "&" : "") + 'modo=retiro">?modo=retiro</a>'
-    + '<a href="?' + (slug !== "demo" ? "c=" + slug + "&" : "") + 'modo=domicilio">?modo=domicilio</a>'
-    + '<a href="qr.html?c=' + slug + '&mesas=' + (CFG.mesasDefault || 10) + '">Generar QRs para mesas</a>';
-
-  $("qrLinks").innerHTML = links;
-}
-
-/* ===== INICIALIZACIÓN SEGURA ===== */
-function init(){
-  if(started) return;
-  started = true;
-
-  var allClients = window.CLIENTES || {};
-  slug = (params.get("c") || "demo").toLowerCase();
-  CFG = allClients[slug] || allClients["demo"] || DEFAULT_DEMO;
-
-  MENU = (CFG.menu || []).map(function(p, idx){
-    return {
-      id: Number(p.id !== undefined ? p.id : (idx + 1)),
-      cat: p.cat || "Principales",
-      name: p.name || "Plato",
-      desc: p.desc || "",
-      price: Number(p.price || 0),
-      tag: p.tag || "",
-      hot: !!p.hot,
-      img: resolveImg(p.img)
-    };
-  });
-
-  WA_NUM = String(CFG.whatsapp || "56932958468").replace(/\D/g, "");
-  DELIVERY_COST = Number(CFG.despacho !== undefined ? CFG.despacho : 2500);
-  FREE_DELIVERY = Number(CFG.despachoGratisDesde !== undefined ? CFG.despachoGratisDesde : 15000);
-  STORAGE_KEY = "dayv_state_" + slug;
-  SEQ_KEY = "dayv_seq_" + slug;
-
-  orderNumber = getNextOrderNumber();
-
-  loadState();
-  readURL();
-  renderHeaderYTextos();
-  renderCats();
-  renderQR();
-  render();
-}
-
-/* Espera a que clientes.js esté cargado (o usa el demo si falla) */
-(function waitClients(){
-  var tries = 0;
-  function check(){
-    if(window.CLIENTES || tries >= 20){
-      init();
-      return;
-    }
-    tries++;
-    setTimeout(check, 100);
-  }
-  check();
-})();
-</script>
-</body>
-  </html>
