@@ -17,7 +17,9 @@ window.CLIENTES = {
     mesasDefault: 10,
     mostrarCtaDayv: true,
     menu: [
-      {id:1, cat:"Entradas", name:"Empanada de pino", desc:"Carne de vacuno picada, cebolla, huevo, aceituna y pasas. Horneada al momento.", price:2500, tag:"Más pedido", hot:true, img:"pino"},
+      {id:1, cat:"Entradas", name:"Empanada de pino", desc:"Carne de vacuno picada, cebolla, huevo, aceituna y pasas. Horneada al momento.", price:2500, tag:"Más pedido", hot:true, img:"https://i.ibb.co/m55bfT8g/pino.jpg
+
+"},
       {id:2, cat:"Entradas", name:"Empanada de queso", desc:"Queso mantecoso derretido en masa tradicional horneada.", price:2300, img:"queso"},
       {id:3, cat:"Entradas", name:"Sopaipillas con pebre", desc:"4 sopaipillas de zapallo crujientes con pebre casero.", price:2200, tag:"Casero", img:"sopa"},
       {id:4, cat:"Principales", name:"Completo italiano", desc:"Vienesa premium, palta, tomate en cubos y mayonesa casera en pan amasado.", price:3200, tag:"Favorito", hot:true, img:"completo"},
