@@ -153,10 +153,6 @@ h1.name{font-family:'Fraunces',serif;font-size:20px;font-weight:800;line-height:
   h1.name{font-size:18px}
   .meta{font-size:11.5px}
 }
-@media print{
-  .topbar,header,.bottombar,.overlay,.drawer,.toast,.hero,.panel,.search-box,.cats,.grid,.qr-card,.sell-box,.foot{display:none !important}
-  body{padding:0;background:#fff}
-}
 </style>
 </head>
 <body>
@@ -305,17 +301,67 @@ const IMGS = {
   kuchen: svg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250"><rect width="400" height="250" fill="#F7F0E6"/><ellipse cx="200" cy="210" rx="138" ry="20" fill="#BFA88D"/><ellipse cx="200" cy="184" rx="122" ry="24" fill="#FFFDF9" stroke="#DFCEB8" stroke-width="3"/><path d="M112 172l92-84 102 84-102 26z" fill="#D99B3E" stroke="#854D0E" stroke-width="3"/><path d="M142 164l62-56 72 56-72 20z" fill="#EAB308"/><path d="M154 158h88M168 144h66M182 130h38" stroke="#A16207" stroke-width="3.5" stroke-linecap="round" opacity=".65"/></svg>`)
 };
 
-/* ==== CLIENTE ACTUAL ==== */
+window.__FB = IMGS.pino;
+
+const DEFAULT_DEMO = {
+  esDemo: true,
+  nombre: "El Buen Comer",
+  subtitulo: "Cocina chilena casera",
+  direccion: "Av. Providencia 1234, Santiago",
+  horario: "12:00 a 23:00",
+  whatsapp: "56932958468",
+  logoLetra: "E",
+  despacho: 2500,
+  despachoGratisDesde: 15000,
+  mesasDefault: 10,
+  menu: [
+    {id:1, cat:"Entradas", name:"Empanada de pino", desc:"Carne de vacuno picada, cebolla, huevo, aceituna y pasas. Horneada al momento.", price:2500, tag:"Más pedido", hot:true, img:"pino"},
+    {id:2, cat:"Entradas", name:"Empanada de queso", desc:"Queso mantecoso derretido en masa tradicional horneada.", price:2300, img:"queso"},
+    {id:3, cat:"Entradas", name:"Sopaipillas con pebre", desc:"4 sopaipillas de zapallo crujientes con pebre casero.", price:2200, tag:"Casero", img:"sopa"},
+    {id:4, cat:"Principales", name:"Completo italiano", desc:"Vienesa premium, palta, tomate en cubos y mayonesa casera en pan amasado.", price:3200, tag:"Favorito", hot:true, img:"completo"},
+    {id:5, cat:"Principales", name:"Cazuela de vacuno", desc:"Caldo casero con carne, papa, zapallo, choclo, arroz y cilantro.", price:6900, img:"cazuela"},
+    {id:6, cat:"Principales", name:"Lomo a lo pobre", desc:"Lomo a la plancha, papas fritas doradas, cebolla caramelizada y 2 huevos.", price:8900, tag:"Recomendado", img:"lomo"},
+    {id:7, cat:"Principales", name:"Pastel de choclo", desc:"Pino de carne y pollo, aceituna, huevo duro y cubierta dorada de choclo.", price:7200, img:"pastel"},
+    {id:8, cat:"Bebidas", name:"Bebida en lata", desc:"Lata 350 ml bien helada: Coca-Cola, Sprite, Fanta o Bilz.", price:1500, img:"bebida"},
+    {id:9, cat:"Bebidas", name:"Mote con huesillo", desc:"Vaso grande bien helado con mote de trigo y huesillos en su jugo.", price:2000, tag:"Tradicional", img:"mote"},
+    {id:10, cat:"Bebidas", name:"Jugo natural", desc:"Vaso 350 ml: frambuesa, frutilla, mango o chirimoya.", price:2400, img:"jugo"},
+    {id:11, cat:"Postres", name:"Leche asada", desc:"Porción casera con caramelo tradicional y textura cremosa.", price:2200, img:"leche"},
+    {id:12, cat:"Postres", name:"Kuchen de manzana", desc:"Masa quebrada dulce, manzanas con canela y azúcar flor.", price:2800, img:"kuchen"}
+  ]
+};
+
+function resolveImg(raw){
+  if (typeof raw !== "string") return IMGS.pino;
+  const v = raw.trim();
+  if (!v) return IMGS.pino;
+  if (/^(https?:\/\/|data:|\.\/|img\/|\/)/i.test(v)) return v;
+  return IMGS[v] || IMGS.pino;
+}
+
 const params = new URLSearchParams(location.search);
 const slug = (params.get("c") || "demo").toLowerCase();
-const CFG = (window.CLIENTES && (window.CLIENTES[slug] || window.CLIENTES["demo"])) || {
-  nombre:"Restaurante", whatsapp:"56932958468", menu:[]
-};
-const MENU = (CFG.menu || []).map(p => ({...p, img: IMGS[p.img] || IMGS.pino}));
-const WA_NUM = String(CFG.whatsapp || "56932958468").replace(/\D/g,"");
+const allClients = window.CLIENTES || {};
+const CFG = allClients[slug] || allClients["demo"] || DEFAULT_DEMO;
+
+const MENU = (CFG.menu || []).map((p, idx) => ({
+  id: Number(p.id ?? (idx + 1)),
+  cat: p.cat || "Principales",
+  name: p.name || "Plato",
+  desc: p.desc || "",
+  price: Number(p.price || 0),
+  tag: p.tag || "",
+  hot: !!p.hot,
+  img: resolveImg(p.img)
+}));
+
+const WA_NUM = String(CFG.whatsapp || "56932958468").replace(/\D/g, "");
 const DELIVERY_COST = Number(CFG.despacho ?? 2500);
 const FREE_DELIVERY = Number(CFG.despachoGratisDesde ?? 15000);
 const STORAGE_KEY = "dayv_state_" + slug;
+
+const orderPrefix = slug === "demo"
+  ? "EB"
+  : (slug.replace(/[^a-z0-9]/gi, "").slice(0, 3).toUpperCase() || "PED");
 
 let mode = "retiro";
 let mesa = String(CFG.mesaDefault || 5);
@@ -326,7 +372,7 @@ let payMethod = "efectivo";
 let payWith = "";
 let note = "";
 let client = {name:"", tel:"", dir:"", ref:""};
-let orderCode = "EB-" + Math.floor(1000 + Math.random()*9000);
+let orderCode = orderPrefix + "-" + Math.floor(1000 + Math.random()*9000);
 let sending = false;
 
 const $ = id => document.getElementById(id);
@@ -340,11 +386,18 @@ function toast(m){
   window._tt = setTimeout(()=>t.classList.remove("show"), 2000);
 }
 
+function cleanCart(){
+  Object.keys(cart).forEach(id => {
+    if (!MENU.some(p => p.id === Number(id))) delete cart[id];
+  });
+}
+
 function saveState(){
   try{
     localStorage.setItem(STORAGE_KEY, JSON.stringify({ mode, mesa, cart, payMethod, payWith, note, client, orderCode }));
   }catch(e){}
 }
+
 function loadState(){
   try{
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -361,26 +414,44 @@ function loadState(){
       if(d.orderCode) orderCode = d.orderCode;
     }
   }catch(e){}
+  cleanCart();
 }
+
 function readURL(){
-  if(params.get("mesa")){ mode="mesa"; mesa=params.get("mesa"); }
-  else if(["retiro","domicilio","mesa"].includes(params.get("modo"))){
-    mode=params.get("modo"); if(mode==="mesa") mesa=String(CFG.mesaDefault||5);
+  if(params.get("mesa")){
+    mode = "mesa";
+    mesa = params.get("mesa");
+  } else if(["retiro","domicilio","mesa"].includes(params.get("modo"))){
+    mode = params.get("modo");
+    if(mode === "mesa") mesa = String(CFG.mesaDefault || 5);
   }
 }
-function setMode(m){ mode=m; saveState(); render(); }
+
+function setMode(m){ mode = m; saveState(); render(); }
+
 function changeTable(){
   const v = prompt("Número de mesa:", mesa);
-  if(v && v.trim()){ mesa = v.trim(); saveState(); render(); toast("Mesa cambiada a " + mesa); }
+  if(v && v.trim()){
+    mesa = v.trim();
+    saveState();
+    render();
+    toast("Mesa cambiada a " + mesa);
+  }
 }
-function setCat(c){ cat=c; renderCats(); renderGrid(); }
-function setSearch(v){ q=v.toLowerCase().trim(); renderGrid(); }
-function setPay(p){ payMethod=p; saveState(); renderCart(); renderSummary(); }
+
+function setCat(c){ cat = c; renderCats(); renderGrid(); }
+function setSearch(v){ q = v.toLowerCase().trim(); renderGrid(); }
+function setPay(p){ payMethod = p; saveState(); renderCart(); renderSummary(); }
 
 function clearCart(){
   if(!itemCount()) return;
   if(confirm("¿Vaciar el pedido actual?")){
-    cart = {}; note = ""; payWith = ""; saveState(); render(); toast("Pedido vaciado");
+    cart = {};
+    note = "";
+    payWith = "";
+    saveState();
+    render();
+    toast("Pedido vaciado");
   }
 }
 
@@ -388,50 +459,61 @@ function renderHeaderYTextos(){
   const letra = (CFG.logoLetra || CFG.nombre || "D").trim().charAt(0).toUpperCase();
   $("logoBox").innerHTML = `
     <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E84A27"/><stop offset="100%" stop-color="#F59E0B"/></linearGradient></defs>
+      <defs>
+        <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E84A27"/>
+          <stop offset="100%" stop-color="#F59E0B"/>
+        </linearGradient>
+      </defs>
       <rect width="64" height="64" rx="15" fill="url(#lg)"/>
       <text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" font-family="Fraunces, serif" font-size="34" font-weight="800" fill="#fff">${letra}</text>
     </svg>`;
-  document.title = CFG.nombre + " — Menú Digital";
-  $("nombreLocal").textContent = CFG.nombre;
-  $("heroTitle").textContent = CFG.nombre + ": pide directo a nuestro WhatsApp.";
+
+  document.title = (CFG.nombre || "Menú") + " — Menú Digital";
+  $("nombreLocal").textContent = CFG.nombre || "Restaurante";
+  $("heroTitle").textContent = (CFG.nombre || "Restaurante") + ": pide directo a nuestro WhatsApp.";
   $("heroSub").textContent = (CFG.subtitulo || "Cocina casera") + ". Elige comer aquí, retiro o domicilio.";
   $("statDespacho").textContent = clp(DELIVERY_COST);
   $("statDespachoSub").textContent = "Despacho (gratis +" + clp(FREE_DELIVERY) + ")";
-  $("footLocal").innerHTML = "<strong>"+CFG.nombre+"</strong> · "+(CFG.direccion||"Santiago")+" · "+(CFG.horario||"12:00 a 23:00");
-  $("topbar").style.display = CFG.esDemo ? "flex" : "none";
-  $("sellBox").style.display = CFG.esDemo ? "flex" : "none";
+  $("footLocal").innerHTML = "<strong>" + (CFG.nombre || "Restaurante") + "</strong> · " +
+    (CFG.direccion || "Santiago") + " · " + (CFG.horario || "12:00 a 23:00");
+
+  const esDemo = (CFG.esDemo !== undefined) ? !!CFG.esDemo : (slug === "demo");
+  $("topbar").style.display = esDemo ? "flex" : "none";
+  $("sellBox").style.display = esDemo ? "flex" : "none";
 }
 
 function renderCats(){
-  const list = ["Todos", ...new Set(MENU.map(x=>x.cat))];
-  $("cats").innerHTML = list.map(c=>`
-    <button class="cat ${c===cat?'active':''}" onclick="setCat('${c}')">${c}</button>
+  const list = ["Todos", ...new Set(MENU.map(x => x.cat))];
+  $("cats").innerHTML = list.map(c => `
+    <button class="cat ${c === cat ? 'active' : ''}" onclick="setCat('${c}')">${c}</button>
   `).join("");
 }
+
 function filtered(){
-  return MENU.filter(p=>{
-    const okC = cat==="Todos" || p.cat===cat;
-    const okQ = !q || (p.name+" "+p.desc+" "+p.cat).toLowerCase().includes(q);
+  return MENU.filter(p => {
+    const okC = cat === "Todos" || p.cat === cat;
+    const okQ = !q || (p.name + " " + p.desc + " " + p.cat).toLowerCase().includes(q);
     return okC && okQ;
   });
 }
+
 function renderGrid(){
   const list = filtered();
   if(!list.length){
     $("grid").innerHTML = `<div class="empty" style="grid-column:1/-1">No hay platos para "${q}".</div>`;
     return;
   }
-  $("grid").innerHTML = list.map(p=>{
-    const n = cart[p.id]||0;
-    const act = n>0
+  $("grid").innerHTML = list.map(p => {
+    const n = cart[p.id] || 0;
+    const act = n > 0
       ? `<div class="stepper"><button onclick="changeQty(${p.id},-1)">−</button><span>${n}</span><button onclick="changeQty(${p.id},+1)">+</button></div>`
       : `<button class="add" onclick="addItem(${p.id})">+ Añadir</button>`;
     return `
       <article class="card">
         <div class="thumb">
-          ${p.tag?`<span class="tag ${p.hot?'hot':''}">${p.tag}</span>`:""}
-          <img src="${p.img}" alt="${p.name}" loading="lazy">
+          ${p.tag ? `<span class="tag ${p.hot ? 'hot' : ''}">${p.tag}</span>` : ""}
+          <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.src=window.__FB">
         </div>
         <div class="body">
           <div class="cat-mini">${p.cat}</div>
@@ -445,31 +527,43 @@ function renderGrid(){
       </article>`;
   }).join("");
 }
+
 function addItem(id){
-  cart[id] = (cart[id]||0)+1;
-  const p = MENU.find(x=>x.id===id);
-  toast(p.name + " añadido");
-  saveState(); render();
+  cart[id] = (cart[id] || 0) + 1;
+  const p = MENU.find(x => x.id === id);
+  if(p) toast(p.name + " añadido");
+  saveState();
+  render();
 }
-function changeQty(id,d){
+
+function changeQty(id, d){
   if(!cart[id]) return;
-  cart[id]+=d;
-  if(cart[id]<=0) delete cart[id];
-  saveState(); render();
+  cart[id] += d;
+  if(cart[id] <= 0) delete cart[id];
+  saveState();
+  render();
 }
+
+function validEntries(){
+  return Object.entries(cart).filter(([id]) => MENU.some(p => p.id === Number(id)));
+}
+
 function subtotal(){
-  return Object.entries(cart).reduce((s,[id,n])=>{
-    const p = MENU.find(x=>x.id===Number(id));
-    return s + (p?p.price*n:0);
-  },0);
+  return validEntries().reduce((s, [id, n]) => {
+    const p = MENU.find(x => x.id === Number(id));
+    return s + (p ? p.price * n : 0);
+  }, 0);
 }
+
 function delivery(){
-  if(mode!=="domicilio") return 0;
-  return subtotal()>=FREE_DELIVERY ? 0 : DELIVERY_COST;
+  if(mode !== "domicilio") return 0;
+  return subtotal() >= FREE_DELIVERY ? 0 : DELIVERY_COST;
 }
+
 function itemCount(){
-  return Object.values(cart).reduce((a,b)=>a+b,0);
+  return validEntries().reduce((a, [, n]) => a + n, 0);
 }
+
 function saveInputs(){
   if($("f-mesa")) mesa = $("f-mesa").value;
   if($("f-name")) client.name = $("f-name").value;
@@ -482,20 +576,21 @@ function saveInputs(){
 }
 
 function renderCart(){
-  const entries = Object.entries(cart);
+  const entries = validEntries();
   let html = "";
+
   if(!entries.length){
     html += `<div class="empty">Tu pedido está vacío.<br>Añade platos del menú para empezar.</div>`;
   } else {
-    html += entries.map(([id,n])=>{
-      const p = MENU.find(x=>x.id===Number(id));
+    html += entries.map(([id, n]) => {
+      const p = MENU.find(x => x.id === Number(id));
       return `
         <div class="c-item">
           <div class="c-left">
-            <img src="${p.img}" alt="${p.name}">
+            <img src="${p.img}" alt="${p.name}" onerror="this.onerror=null;this.src=window.__FB">
             <div>
               <div class="c-name">${p.name}</div>
-              <div class="c-sub">${clp(p.price)} c/u · ${clp(p.price*n)}</div>
+              <div class="c-sub">${clp(p.price)} c/u · ${clp(p.price * n)}</div>
             </div>
           </div>
           <div class="q-box">
@@ -506,41 +601,52 @@ function renderCart(){
         </div>`;
     }).join("");
   }
+
   html += `<div class="f-sec">`;
-  if(mode==="mesa"){
-    html += `<div class="f-title">Comer aquí</div>
-      <div class="field"><label>Número de mesa *</label><input id="f-mesa" value="${mesa}" oninput="saveInputs()"></div>`;
-  } else if(mode==="retiro"){
-    html += `<div class="f-title">Datos para Retiro</div>
+
+  if(mode === "mesa"){
+    html += `
+      <div class="f-title">Comer aquí</div>
+      <div class="field">
+        <label>Número de mesa *</label>
+        <input id="f-mesa" value="${mesa}" oninput="saveInputs()">
+      </div>`;
+  } else if(mode === "retiro"){
+    html += `
+      <div class="f-title">Datos para Retiro</div>
       <div class="field"><label>Nombre *</label><input id="f-name" value="${client.name}" oninput="saveInputs()" placeholder="Ej: Juan Pérez"></div>
       <div class="field"><label>Teléfono *</label><input id="f-tel" type="tel" value="${client.tel}" oninput="saveInputs()" placeholder="Ej: 9 1234 5678"></div>`;
   } else {
-    html += `<div class="f-title">Datos para Domicilio</div>
+    html += `
+      <div class="f-title">Datos para Domicilio</div>
       <div class="field"><label>Nombre *</label><input id="f-name" value="${client.name}" oninput="saveInputs()" placeholder="Ej: Juan Pérez"></div>
       <div class="field"><label>Teléfono *</label><input id="f-tel" type="tel" value="${client.tel}" oninput="saveInputs()" placeholder="Ej: 9 1234 5678"></div>
       <div class="field"><label>Dirección *</label><input id="f-dir" value="${client.dir}" oninput="saveInputs()" placeholder="Calle, número, depto"></div>
       <div class="field"><label>Referencia (opcional)</label><input id="f-ref" value="${client.ref}" oninput="saveInputs()" placeholder="Ej: frente al banco"></div>`;
   }
+
   html += `
     <div class="f-title" style="margin-top:4px">Método de pago</div>
     <div class="pay-grid">
-      <button type="button" class="pay ${payMethod==='efectivo'?'active':''}" onclick="setPay('efectivo')">
+      <button type="button" class="pay ${payMethod === 'efectivo' ? 'active' : ''}" onclick="setPay('efectivo')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>Efectivo
       </button>
-      <button type="button" class="pay ${payMethod==='tarjeta'?'active':''}" onclick="setPay('tarjeta')">
+      <button type="button" class="pay ${payMethod === 'tarjeta' ? 'active' : ''}" onclick="setPay('tarjeta')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>Tarjeta
       </button>
-      <button type="button" class="pay ${payMethod==='transferencia'?'active':''}" onclick="setPay('transferencia')">
+      <button type="button" class="pay ${payMethod === 'transferencia' ? 'active' : ''}" onclick="setPay('transferencia')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h18M5 6h14M4 14h16v4H4z"/></svg>Transfer.
       </button>
     </div>`;
-  if(payMethod==="efectivo"){
+
+  if(payMethod === "efectivo"){
     html += `<div class="pay-note"><label>¿Con cuánto pagas? (opcional)</label><input id="f-cash" type="number" inputmode="numeric" value="${payWith}" oninput="saveInputs()" placeholder="Ej: 10000"></div>`;
-  } else if(payMethod==="tarjeta"){
+  } else if(payMethod === "tarjeta"){
     html += `<div class="pay-note">Aceptamos Redcompra, débito y crédito con POS al recibir o retirar.</div>`;
   } else {
     html += `<div class="pay-note">Te enviamos los datos bancarios por WhatsApp al confirmar.</div>`;
   }
+
   html += `
     <div class="field" style="margin-top:4px">
       <label>Nota para la cocina (opcional)</label>
@@ -548,6 +654,7 @@ function renderCart(){
     </div>
     <div class="err-msg" id="err"></div>
   </div>`;
+
   $("drawerBody").innerHTML = html;
 }
 
@@ -555,7 +662,8 @@ function renderSummary(){
   const sub = subtotal();
   const del = delivery();
   const tot = sub + del;
-  const delTxt = mode!=="domicilio" ? "No aplica" : (del===0 ? "Gratis" : clp(del));
+  const delTxt = mode !== "domicilio" ? "No aplica" : (del === 0 ? "Gratis" : clp(del));
+
   $("summary").innerHTML = `
     <div class="s-row"><span>Subtotal</span><span>${clp(sub)}</span></div>
     <div class="s-row"><span>Despacho</span><span>${delTxt}</span></div>
@@ -563,28 +671,30 @@ function renderSummary(){
 }
 
 function render(){
-  ["mesa","retiro","domicilio"].forEach(m=>{
-    const el = $("m-"+m);
-    if(el) el.classList.toggle("active", mode===m);
+  ["mesa", "retiro", "domicilio"].forEach(m => {
+    const el = $("m-" + m);
+    if(el) el.classList.toggle("active", mode === m);
   });
-  if(mode==="mesa"){
+
+  if(mode === "mesa"){
     $("mesaTip").style.display = "flex";
     $("mesaTxt").textContent = "Mesa " + mesa;
     $("subMeta").textContent = "★ 4.9 · Comer aquí · Mesa " + mesa;
   } else {
     $("mesaTip").style.display = "none";
-    $("subMeta").textContent = mode==="domicilio"
+    $("subMeta").textContent = mode === "domicilio"
       ? "★ 4.9 · Domicilio 30–45 min"
       : "★ 4.9 · Retiro 15–20 min";
   }
+
   const cnt = itemCount();
   const tot = subtotal() + delivery();
   $("countBadge").textContent = cnt;
-  $("barInfo").textContent = cnt===1 ? "1 producto" : cnt + " productos";
+  $("barInfo").textContent = cnt === 1 ? "1 producto" : cnt + " productos";
   $("barTotal").textContent = clp(tot);
   $("orderCodeLabel").textContent = "Pedido #" + orderCode;
   $("clearBtn").style.visibility = cnt ? "visible" : "hidden";
-  $("waBtn").disabled = cnt===0 || sending;
+  $("waBtn").disabled = cnt === 0 || sending;
 
   renderGrid();
   renderCart();
@@ -596,36 +706,56 @@ function openCart(v){
   $("overlay").classList.toggle("open", v);
   $("drawer").classList.toggle("open", v);
 }
+
 function showErr(msg, ids){
   const e = $("err");
-  if(e){ e.textContent = msg; e.classList.add("show"); }
-  (ids||[]).forEach(id=>{ if($(id)) $(id).classList.add("err"); });
+  if(e){
+    e.textContent = msg;
+    e.classList.add("show");
+  }
+  (ids || []).forEach(id => {
+    if($(id)) $(id).classList.add("err");
+  });
 }
 
 function sendOrder(){
   if(!itemCount() || sending) return;
-  if($("err")) $("err").classList.remove("show");
-  ["f-name","f-tel","f-dir","f-mesa"].forEach(id=>{ if($(id)) $(id).classList.remove("err"); });
 
-  const items = Object.entries(cart).map(([id,n])=>{
-    const p = MENU.find(x=>x.id===Number(id));
-    return `• ${n}x ${p.name} — ${clp(p.price*n)}`;
+  if($("err")) $("err").classList.remove("show");
+  ["f-name", "f-tel", "f-dir", "f-mesa"].forEach(id => {
+    if($(id)) $(id).classList.remove("err");
+  });
+
+  const items = validEntries().map(([id, n]) => {
+    const p = MENU.find(x => x.id === Number(id));
+    return `• ${n}x ${p.name} — ${clp(p.price * n)}`;
   }).join("\n");
 
   const sub = subtotal();
   const del = delivery();
   const tot = sub + del;
-  let head = "", datos = "";
 
-  if(mode==="mesa"){
+  let head = "";
+  let datos = "";
+
+  if(mode === "mesa"){
     const mV = $("f-mesa") ? $("f-mesa").value.trim() : mesa;
-    if(!mV){ showErr("Indica tu número de mesa.", ["f-mesa"]); return; }
+    if(!mV){
+      showErr("Indica tu número de mesa.", ["f-mesa"]);
+      return;
+    }
     head = `*NUEVO PEDIDO ${orderCode}*\n*Modo:* Comer aquí (Mesa ${mV})`;
-  } else if(mode==="retiro"){
+  } else if(mode === "retiro"){
     const nm = $("f-name")?.value.trim();
     const tl = $("f-tel")?.value.trim();
-    if(!nm || !tl){ showErr("Completa nombre y teléfono para retiro.", ["f-name","f-tel"]); return; }
-    if(tl.replace(/\D/g,"").length < 8){ showErr("Revisa el teléfono (mínimo 8 dígitos).", ["f-tel"]); return; }
+    if(!nm || !tl){
+      showErr("Completa nombre y teléfono para retiro.", ["f-name", "f-tel"]);
+      return;
+    }
+    if(tl.replace(/\D/g, "").length < 8){
+      showErr("Revisa el teléfono (mínimo 8 dígitos).", ["f-tel"]);
+      return;
+    }
     head = `*NUEVO PEDIDO ${orderCode}*\n*Modo:* Retiro en local`;
     datos = `*Cliente:* ${nm}\n*Teléfono:* ${tl}`;
   } else {
@@ -633,21 +763,33 @@ function sendOrder(){
     const tl = $("f-tel")?.value.trim();
     const dr = $("f-dir")?.value.trim();
     const rf = $("f-ref")?.value.trim();
-    if(!nm || !tl || !dr){ showErr("Completa nombre, teléfono y dirección.", ["f-name","f-tel","f-dir"]); return; }
-    if(tl.replace(/\D/g,"").length < 8){ showErr("Revisa el teléfono (mínimo 8 dígitos).", ["f-tel"]); return; }
+    if(!nm || !tl || !dr){
+      showErr("Completa nombre, teléfono y dirección.", ["f-name", "f-tel", "f-dir"]);
+      return;
+    }
+    if(tl.replace(/\D/g, "").length < 8){
+      showErr("Revisa el teléfono (mínimo 8 dígitos).", ["f-tel"]);
+      return;
+    }
     head = `*NUEVO PEDIDO ${orderCode}*\n*Modo:* Domicilio`;
-    datos = `*Cliente:* ${nm}\n*Teléfono:* ${tl}\n*Dirección:* ${dr}${rf?"\n*Referencia:* "+rf:""}`;
+    datos = `*Cliente:* ${nm}\n*Teléfono:* ${tl}\n*Dirección:* ${dr}${rf ? "\n*Referencia:* " + rf : ""}`;
   }
 
-  const payTxt = { efectivo:"Efectivo", tarjeta:"Débito / Crédito (POS)", transferencia:"Transferencia bancaria" }[payMethod];
+  const payTxt = {
+    efectivo: "Efectivo",
+    tarjeta: "Débito / Crédito (POS)",
+    transferencia: "Transferencia bancaria"
+  }[payMethod];
+
   let payLine = `*Pago:* ${payTxt}`;
   const cash = $("f-cash")?.value;
-  if(payMethod==="efectivo" && cash && Number(cash)>0){
+  if(payMethod === "efectivo" && cash && Number(cash) > 0){
     const vuelto = Number(cash) - tot;
-    payLine += ` (Paga con ${clp(Number(cash))}${vuelto>=0?", vuelto "+clp(vuelto):""})`;
+    payLine += ` (Paga con ${clp(Number(cash))}${vuelto >= 0 ? ", vuelto " + clp(vuelto) : ""})`;
   }
+
   const nta = $("f-note")?.value.trim();
-  const delLine = mode==="domicilio" ? `*Despacho:* ${del===0?"Gratis":clp(del)}` : "";
+  const delLine = mode === "domicilio" ? `*Despacho:* ${del === 0 ? "Gratis" : clp(del)}` : "";
 
   const msg = [
     head, datos, "",
@@ -664,7 +806,7 @@ function sendOrder(){
   $("waBtn").textContent = "Abriendo WhatsApp...";
   toast("Abriendo WhatsApp...");
 
-  setTimeout(()=>{
+  setTimeout(() => {
     window.open(`https://wa.me/${WA_NUM}?text=${encodeURIComponent(msg)}`, "_blank");
     sending = false;
     $("waBtn").disabled = false;
@@ -674,16 +816,22 @@ function sendOrder(){
 
 function renderQR(){
   const base = location.origin + location.pathname;
-  const q = slug !== "demo" ? `?c=${slug}&` : `?`;
-  const urlMesa5 = `${base}${q}mesa=5`;
+  const qParam = slug !== "demo" ? `?c=${slug}&` : `?`;
+  const urlMesa5 = `${base}${qParam}mesa=5`;
+
   $("qrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(urlMesa5)}`;
-  const links = [1, 5].map(n => `<a href="?${slug!=="demo"?"c="+slug+"&":""}mesa=${n}">?mesa=${n}</a>`).join("")
-    + `<a href="?${slug!=="demo"?"c="+slug+"&":""}modo=retiro">?modo=retiro</a>`
-    + `<a href="?${slug!=="demo"?"c="+slug+"&":""}modo=domicilio">?modo=domicilio</a>`
-    + `<a href="qr.html?c=${slug}&mesas=${CFG.mesasDefault||10}">Generar QRs para mesas</a>`;
+
+  const links = [1, 5].map(n =>
+    `<a href="?${slug !== "demo" ? "c=" + slug + "&" : ""}mesa=${n}">?mesa=${n}</a>`
+  ).join("")
+    + `<a href="?${slug !== "demo" ? "c=" + slug + "&" : ""}modo=retiro">?modo=retiro</a>`
+    + `<a href="?${slug !== "demo" ? "c=" + slug + "&" : ""}modo=domicilio">?modo=domicilio</a>`
+    + `<a href="qr.html?c=${slug}&mesas=${CFG.mesasDefault || 10}">Generar QRs para mesas</a>`;
+
   $("qrLinks").innerHTML = links;
 }
 
+/* ==== INICIALIZACIÓN ==== */
 renderHeaderYTextos();
 loadState();
 readURL();
