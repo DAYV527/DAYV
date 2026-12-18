@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>El Buen Comer — Menú Digital</title>
+<title>Menú Digital — DAYV</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23E84A27'/%3E%3Cpath d='M14 34h36v5H14zm10 8h12v10H24z' fill='%23fff'/%3E%3Cpath d='M18 30c0-9 6-15 14-15s14 6 14 15H18z' fill='%23fff'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -153,11 +153,15 @@ h1.name{font-family:'Fraunces',serif;font-size:20px;font-weight:800;line-height:
   h1.name{font-size:18px}
   .meta{font-size:11.5px}
 }
+@media print{
+  .topbar,header,.bottombar,.overlay,.drawer,.toast,.hero,.panel,.search-box,.cats,.grid,.qr-card,.sell-box,.foot{display:none !important}
+  body{padding:0;background:#fff}
+}
 </style>
 </head>
 <body>
 
-<div class="topbar">
+<div class="topbar" id="topbar">
   <span>Demo interactiva creada por <strong>DAYV</strong></span>
   <a class="sell-cta" href="https://wa.me/56932958468?text=Hola%20DAYV%2C%20vi%20la%20demo%20de%20El%20Buen%20Comer%20y%20quiero%20un%20men%C3%BA%20digital%20con%20pedidos%20por%20WhatsApp%20para%20mi%20restaurante." target="_blank" rel="noopener">¿Quieres este menú para tu local?</a>
 </div>
@@ -165,27 +169,13 @@ h1.name{font-family:'Fraunces',serif;font-size:20px;font-weight:800;line-height:
 <header>
   <div class="wrap head-row">
     <div class="brand">
-      <div class="logo">
-        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#E84A27"/>
-              <stop offset="100%" stop-color="#F59E0B"/>
-            </linearGradient>
-          </defs>
-          <rect width="64" height="64" rx="15" fill="url(#lg)"/>
-          <path d="M17 34c0-8.5 6-15 15-15s15 6.5 15 15H17z" fill="#fff"/>
-          <rect x="14" y="37" width="36" height="4.5" rx="2" fill="#1C1917" opacity=".85"/>
-          <rect x="23" y="43" width="18" height="10" rx="2" fill="#fff" opacity=".95"/>
-          <path d="M27 13c0-2 1.5-3 1.5-5M32 12c0-2 1.5-3 1.5-5M37 13c0-2 1.5-3 1.5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/>
-        </svg>
-      </div>
+      <div class="logo" id="logoBox"></div>
       <div style="min-width:0">
         <h1 class="name">
-          El Buen Comer
+          <span id="nombreLocal">Cargando...</span>
           <span class="open-pill"><span class="dot"></span> Abierto</span>
         </h1>
-        <div class="meta" id="subMeta">★ 4.9 · Retiro 15–20 min</div>
+        <div class="meta" id="subMeta">★ 4.9</div>
       </div>
     </div>
     <button class="cart-pill" onclick="openCart(true)">
@@ -199,13 +189,13 @@ h1.name{font-family:'Fraunces',serif;font-size:20px;font-weight:800;line-height:
   <section class="hero">
     <div>
       <span class="kicker">Hecho al momento · Sin comisiones</span>
-      <h2>El sabor de siempre, pedido directo a nuestro WhatsApp.</h2>
-      <p>Empanadas recién horneadas, cazuelas, completos y postres caseros. Elige comer aquí, retiro o domicilio.</p>
+      <h2 id="heroTitle">El sabor de siempre, pedido directo a nuestro WhatsApp.</h2>
+      <p id="heroSub">Elige comer aquí, retiro o domicilio.</p>
     </div>
     <div class="stats">
       <div class="stat"><b>15–20 min</b><span>Retiro en local</span></div>
       <div class="stat"><b>30–45 min</b><span>Domicilio sector centro</span></div>
-      <div class="stat"><b>$2.500</b><span>Despacho (gratis +$15.000)</span></div>
+      <div class="stat"><b id="statDespacho">$2.500</b><span id="statDespachoSub">Despacho (gratis +$15.000)</span></div>
       <div class="stat"><b>0% comisión</b><span>Pedido directo por WhatsApp</span></div>
     </div>
   </section>
@@ -233,7 +223,7 @@ h1.name{font-family:'Fraunces',serif;font-size:20px;font-weight:800;line-height:
   </section>
 
   <div class="search-box">
-    <input id="search" type="search" placeholder="Buscar empanada, cazuela, completo, mote..." oninput="setSearch(this.value)">
+    <input id="search" type="search" placeholder="Buscar plato, bebida, postre..." oninput="setSearch(this.value)">
   </div>
   <div class="cats" id="cats"></div>
 
@@ -242,21 +232,16 @@ h1.name{font-family:'Fraunces',serif;font-size:20px;font-weight:800;line-height:
   <section class="qr-card" id="qr">
     <div>
       <div class="f-title" style="margin-bottom:4px">Prueba en tu celular</div>
-      <h3>QR real de Mesa 5 (Demo)</h3>
+      <h3>QR real de Mesa 5</h3>
       <p>El cliente escanea el QR de su mesa y entra directo en modo <strong>Comer aquí</strong> con el número de mesa ya puesto en WhatsApp.</p>
-      <div class="qr-links">
-        <a href="?mesa=1&v=3">?mesa=1</a>
-        <a href="?mesa=5&v=3">?mesa=5</a>
-        <a href="?modo=retiro&v=3">?modo=retiro</a>
-        <a href="?modo=domicilio&v=3">?modo=domicilio</a>
-      </div>
+      <div class="qr-links" id="qrLinks"></div>
     </div>
     <div class="qr-box">
       <img id="qrImg" alt="QR Mesa 5">
     </div>
   </section>
 
-  <section class="sell-box">
+  <section class="sell-box" id="sellBox">
     <div>
       <b>¿Tienes un restaurante o negocio de comida?</b>
       <span>Te instalamos este mismo menú con tus platos, tus precios, tus QR y pedidos directos a tu WhatsApp. Sin comisiones.</span>
@@ -265,7 +250,7 @@ h1.name{font-family:'Fraunces',serif;font-size:20px;font-weight:800;line-height:
   </section>
 
   <footer class="foot">
-    <div><strong>El Buen Comer</strong> · Av. Providencia 1234, Santiago · 12:00 a 23:00</div>
+    <div id="footLocal">Cargando...</div>
     <div>Menú digital desarrollado por <strong>DAYV</strong></div>
   </footer>
 
@@ -301,15 +286,9 @@ h1.name{font-family:'Fraunces',serif;font-size:20px;font-weight:800;line-height:
 
 <div class="toast" id="toast"></div>
 
+<script src="./clientes.js"></script>
 <script>
-const WA_NUM = "56932958468";
-const DELIVERY_COST = 2500;
-const FREE_DELIVERY = 15000;
-const STORAGE_KEY = "dayv_eb_state_v3";
-
-function svg(s){
-  return "data:image/svg+xml;utf8," + encodeURIComponent(s.trim());
-}
+function svg(s){ return "data:image/svg+xml;utf8," + encodeURIComponent(s.trim()); }
 
 const IMGS = {
   pino: svg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250"><rect width="400" height="250" fill="#F6EFE5"/><ellipse cx="200" cy="210" rx="145" ry="22" fill="#D8C8B4"/><path d="M88 165C82 95 135 62 200 62s118 33 112 103c-5 32-55 42-112 42s-107-10-112-42z" fill="#D98A2B" stroke="#8A4B10" stroke-width="3"/><path d="M104 148c26-42 62-58 100-58s72 16 94 52c-24-24-56-36-94-36s-70 14-100 42z" fill="#FFE2A6" opacity=".75"/><path d="M92 162c28 16 66 18 108 18s80-2 108-18" fill="none" stroke="#8A4B10" stroke-width="3"/><path d="M168 44c-5-12 8-18 4-30M200 40c-5-14 8-20 4-32M232 44c-5-12 8-18 4-30" stroke="#B8A793" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="322" cy="112" r="22" fill="#B91C1C"/><circle cx="322" cy="112" r="15" fill="#DC2626"/><circle cx="318" cy="108" r="3" fill="#FCA5A5"/></svg>`),
@@ -326,23 +305,20 @@ const IMGS = {
   kuchen: svg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250"><rect width="400" height="250" fill="#F7F0E6"/><ellipse cx="200" cy="210" rx="138" ry="20" fill="#BFA88D"/><ellipse cx="200" cy="184" rx="122" ry="24" fill="#FFFDF9" stroke="#DFCEB8" stroke-width="3"/><path d="M112 172l92-84 102 84-102 26z" fill="#D99B3E" stroke="#854D0E" stroke-width="3"/><path d="M142 164l62-56 72 56-72 20z" fill="#EAB308"/><path d="M154 158h88M168 144h66M182 130h38" stroke="#A16207" stroke-width="3.5" stroke-linecap="round" opacity=".65"/></svg>`)
 };
 
-const MENU = [
-  {id:1, cat:"Entradas", name:"Empanada de pino", desc:"Carne de vacuno picada, cebolla, huevo, aceituna y pasas. Horneada al momento.", price:2500, tag:"Más pedido", hot:true, img:IMGS.pino},
-  {id:2, cat:"Entradas", name:"Empanada de queso", desc:"Queso mantecoso derretido en masa tradicional horneada.", price:2300, img:IMGS.queso},
-  {id:3, cat:"Entradas", name:"Sopaipillas con pebre", desc:"4 sopaipillas de zapallo crujientes con pebre casero.", price:2200, tag:"Casero", img:IMGS.sopa},
-  {id:4, cat:"Principales", name:"Completo italiano", desc:"Vienesa premium, palta, tomate en cubos y mayonesa casera en pan amasado.", price:3200, tag:"Favorito", hot:true, img:IMGS.completo},
-  {id:5, cat:"Principales", name:"Cazuela de vacuno", desc:"Caldo casero con carne, papa, zapallo, choclo, arroz y cilantro.", price:6900, img:IMGS.cazuela},
-  {id:6, cat:"Principales", name:"Lomo a lo pobre", desc:"Lomo a la plancha, papas fritas doradas, cebolla caramelizada y 2 huevos.", price:8900, tag:"Recomendado", img:IMGS.lomo},
-  {id:7, cat:"Principales", name:"Pastel de choclo", desc:"Pino de carne y pollo, aceituna, huevo duro y cubierta dorada de choclo.", price:7200, img:IMGS.pastel},
-  {id:8, cat:"Bebidas", name:"Bebida en lata", desc:"Lata 350 ml bien helada: Coca-Cola, Sprite, Fanta o Bilz.", price:1500, img:IMGS.bebida},
-  {id:9, cat:"Bebidas", name:"Mote con huesillo", desc:"Vaso grande bien helado con mote de trigo y huesillos en su jugo.", price:2000, tag:"Tradicional", img:IMGS.mote},
-  {id:10, cat:"Bebidas", name:"Jugo natural", desc:"Vaso 350 ml: frambuesa, frutilla, mango o chirimoya.", price:2400, img:IMGS.jugo},
-  {id:11, cat:"Postres", name:"Leche asada", desc:"Porción casera con caramelo tradicional y textura cremosa.", price:2200, img:IMGS.leche},
-  {id:12, cat:"Postres", name:"Kuchen de manzana", desc:"Masa quebrada dulce, manzanas con canela y azúcar flor.", price:2800, img:IMGS.kuchen}
-];
+/* ==== CLIENTE ACTUAL ==== */
+const params = new URLSearchParams(location.search);
+const slug = (params.get("c") || "demo").toLowerCase();
+const CFG = (window.CLIENTES && (window.CLIENTES[slug] || window.CLIENTES["demo"])) || {
+  nombre:"Restaurante", whatsapp:"56932958468", menu:[]
+};
+const MENU = (CFG.menu || []).map(p => ({...p, img: IMGS[p.img] || IMGS.pino}));
+const WA_NUM = String(CFG.whatsapp || "56932958468").replace(/\D/g,"");
+const DELIVERY_COST = Number(CFG.despacho ?? 2500);
+const FREE_DELIVERY = Number(CFG.despachoGratisDesde ?? 15000);
+const STORAGE_KEY = "dayv_state_" + slug;
 
 let mode = "retiro";
-let mesa = "5";
+let mesa = String(CFG.mesaDefault || 5);
 let cat = "Todos";
 let q = "";
 let cart = {};
@@ -366,12 +342,9 @@ function toast(m){
 
 function saveState(){
   try{
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({
-      mode, mesa, cart, payMethod, payWith, note, client, orderCode
-    }));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ mode, mesa, cart, payMethod, payWith, note, client, orderCode }));
   }catch(e){}
 }
-
 function loadState(){
   try{
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -389,13 +362,12 @@ function loadState(){
     }
   }catch(e){}
 }
-
 function readURL(){
-  const p = new URLSearchParams(location.search);
-  if(p.get("mesa")){ mode="mesa"; mesa=p.get("mesa"); }
-  else if(["retiro","domicilio","mesa"].includes(p.get("modo"))){ mode=p.get("modo"); if(mode==="mesa") mesa="5"; }
+  if(params.get("mesa")){ mode="mesa"; mesa=params.get("mesa"); }
+  else if(["retiro","domicilio","mesa"].includes(params.get("modo"))){
+    mode=params.get("modo"); if(mode==="mesa") mesa=String(CFG.mesaDefault||5);
+  }
 }
-
 function setMode(m){ mode=m; saveState(); render(); }
 function changeTable(){
   const v = prompt("Número de mesa:", mesa);
@@ -408,13 +380,27 @@ function setPay(p){ payMethod=p; saveState(); renderCart(); renderSummary(); }
 function clearCart(){
   if(!itemCount()) return;
   if(confirm("¿Vaciar el pedido actual?")){
-    cart = {};
-    note = "";
-    payWith = "";
-    saveState();
-    render();
-    toast("Pedido vaciado");
+    cart = {}; note = ""; payWith = ""; saveState(); render(); toast("Pedido vaciado");
   }
+}
+
+function renderHeaderYTextos(){
+  const letra = (CFG.logoLetra || CFG.nombre || "D").trim().charAt(0).toUpperCase();
+  $("logoBox").innerHTML = `
+    <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E84A27"/><stop offset="100%" stop-color="#F59E0B"/></linearGradient></defs>
+      <rect width="64" height="64" rx="15" fill="url(#lg)"/>
+      <text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" font-family="Fraunces, serif" font-size="34" font-weight="800" fill="#fff">${letra}</text>
+    </svg>`;
+  document.title = CFG.nombre + " — Menú Digital";
+  $("nombreLocal").textContent = CFG.nombre;
+  $("heroTitle").textContent = CFG.nombre + ": pide directo a nuestro WhatsApp.";
+  $("heroSub").textContent = (CFG.subtitulo || "Cocina casera") + ". Elige comer aquí, retiro o domicilio.";
+  $("statDespacho").textContent = clp(DELIVERY_COST);
+  $("statDespachoSub").textContent = "Despacho (gratis +" + clp(FREE_DELIVERY) + ")";
+  $("footLocal").innerHTML = "<strong>"+CFG.nombre+"</strong> · "+(CFG.direccion||"Santiago")+" · "+(CFG.horario||"12:00 a 23:00");
+  $("topbar").style.display = CFG.esDemo ? "flex" : "none";
+  $("sellBox").style.display = CFG.esDemo ? "flex" : "none";
 }
 
 function renderCats(){
@@ -423,7 +409,6 @@ function renderCats(){
     <button class="cat ${c===cat?'active':''}" onclick="setCat('${c}')">${c}</button>
   `).join("");
 }
-
 function filtered(){
   return MENU.filter(p=>{
     const okC = cat==="Todos" || p.cat===cat;
@@ -431,7 +416,6 @@ function filtered(){
     return okC && okQ;
   });
 }
-
 function renderGrid(){
   const list = filtered();
   if(!list.length){
@@ -458,26 +442,21 @@ function renderGrid(){
             ${act}
           </div>
         </div>
-      </article>
-    `;
+      </article>`;
   }).join("");
 }
-
 function addItem(id){
   cart[id] = (cart[id]||0)+1;
   const p = MENU.find(x=>x.id===id);
   toast(p.name + " añadido");
-  saveState();
-  render();
+  saveState(); render();
 }
 function changeQty(id,d){
   if(!cart[id]) return;
   cart[id]+=d;
   if(cart[id]<=0) delete cart[id];
-  saveState();
-  render();
+  saveState(); render();
 }
-
 function subtotal(){
   return Object.entries(cart).reduce((s,[id,n])=>{
     const p = MENU.find(x=>x.id===Number(id));
@@ -491,7 +470,6 @@ function delivery(){
 function itemCount(){
   return Object.values(cart).reduce((a,b)=>a+b,0);
 }
-
 function saveInputs(){
   if($("f-mesa")) mesa = $("f-mesa").value;
   if($("f-name")) client.name = $("f-name").value;
@@ -506,7 +484,6 @@ function saveInputs(){
 function renderCart(){
   const entries = Object.entries(cart);
   let html = "";
-
   if(!entries.length){
     html += `<div class="empty">Tu pedido está vacío.<br>Añade platos del menú para empezar.</div>`;
   } else {
@@ -526,55 +503,37 @@ function renderCart(){
             <b>${n}</b>
             <button onclick="changeQty(${p.id},+1)">+</button>
           </div>
-        </div>
-      `;
+        </div>`;
     }).join("");
   }
-
   html += `<div class="f-sec">`;
-
   if(mode==="mesa"){
-    html += `
-      <div class="f-title">Comer aquí</div>
-      <div class="field">
-        <label>Número de mesa *</label>
-        <input id="f-mesa" value="${mesa}" oninput="saveInputs()">
-      </div>
-    `;
+    html += `<div class="f-title">Comer aquí</div>
+      <div class="field"><label>Número de mesa *</label><input id="f-mesa" value="${mesa}" oninput="saveInputs()"></div>`;
   } else if(mode==="retiro"){
-    html += `
-      <div class="f-title">Datos para Retiro</div>
+    html += `<div class="f-title">Datos para Retiro</div>
       <div class="field"><label>Nombre *</label><input id="f-name" value="${client.name}" oninput="saveInputs()" placeholder="Ej: Juan Pérez"></div>
-      <div class="field"><label>Teléfono *</label><input id="f-tel" type="tel" value="${client.tel}" oninput="saveInputs()" placeholder="Ej: 9 1234 5678"></div>
-    `;
+      <div class="field"><label>Teléfono *</label><input id="f-tel" type="tel" value="${client.tel}" oninput="saveInputs()" placeholder="Ej: 9 1234 5678"></div>`;
   } else {
-    html += `
-      <div class="f-title">Datos para Domicilio</div>
+    html += `<div class="f-title">Datos para Domicilio</div>
       <div class="field"><label>Nombre *</label><input id="f-name" value="${client.name}" oninput="saveInputs()" placeholder="Ej: Juan Pérez"></div>
       <div class="field"><label>Teléfono *</label><input id="f-tel" type="tel" value="${client.tel}" oninput="saveInputs()" placeholder="Ej: 9 1234 5678"></div>
       <div class="field"><label>Dirección *</label><input id="f-dir" value="${client.dir}" oninput="saveInputs()" placeholder="Calle, número, depto"></div>
-      <div class="field"><label>Referencia (opcional)</label><input id="f-ref" value="${client.ref}" oninput="saveInputs()" placeholder="Ej: frente al banco"></div>
-    `;
+      <div class="field"><label>Referencia (opcional)</label><input id="f-ref" value="${client.ref}" oninput="saveInputs()" placeholder="Ej: frente al banco"></div>`;
   }
-
   html += `
     <div class="f-title" style="margin-top:4px">Método de pago</div>
     <div class="pay-grid">
       <button type="button" class="pay ${payMethod==='efectivo'?'active':''}" onclick="setPay('efectivo')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
-        Efectivo
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>Efectivo
       </button>
       <button type="button" class="pay ${payMethod==='tarjeta'?'active':''}" onclick="setPay('tarjeta')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-        Tarjeta
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>Tarjeta
       </button>
       <button type="button" class="pay ${payMethod==='transferencia'?'active':''}" onclick="setPay('transferencia')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h18M5 6h14M4 14h16v4H4z"/></svg>
-        Transfer.
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h18M5 6h14M4 14h16v4H4z"/></svg>Transfer.
       </button>
-    </div>
-  `;
-
+    </div>`;
   if(payMethod==="efectivo"){
     html += `<div class="pay-note"><label>¿Con cuánto pagas? (opcional)</label><input id="f-cash" type="number" inputmode="numeric" value="${payWith}" oninput="saveInputs()" placeholder="Ej: 10000"></div>`;
   } else if(payMethod==="tarjeta"){
@@ -582,7 +541,6 @@ function renderCart(){
   } else {
     html += `<div class="pay-note">Te enviamos los datos bancarios por WhatsApp al confirmar.</div>`;
   }
-
   html += `
     <div class="field" style="margin-top:4px">
       <label>Nota para la cocina (opcional)</label>
@@ -590,7 +548,6 @@ function renderCart(){
     </div>
     <div class="err-msg" id="err"></div>
   </div>`;
-
   $("drawerBody").innerHTML = html;
 }
 
@@ -602,8 +559,7 @@ function renderSummary(){
   $("summary").innerHTML = `
     <div class="s-row"><span>Subtotal</span><span>${clp(sub)}</span></div>
     <div class="s-row"><span>Despacho</span><span>${delTxt}</span></div>
-    <div class="s-row total"><span>Total</span><span>${clp(tot)}</span></div>
-  `;
+    <div class="s-row total"><span>Total</span><span>${clp(tot)}</span></div>`;
 }
 
 function render(){
@@ -611,7 +567,6 @@ function render(){
     const el = $("m-"+m);
     if(el) el.classList.toggle("active", mode===m);
   });
-
   if(mode==="mesa"){
     $("mesaTip").style.display = "flex";
     $("mesaTxt").textContent = "Mesa " + mesa;
@@ -622,7 +577,6 @@ function render(){
       ? "★ 4.9 · Domicilio 30–45 min"
       : "★ 4.9 · Retiro 15–20 min";
   }
-
   const cnt = itemCount();
   const tot = subtotal() + delivery();
   $("countBadge").textContent = cnt;
@@ -642,7 +596,6 @@ function openCart(v){
   $("overlay").classList.toggle("open", v);
   $("drawer").classList.toggle("open", v);
 }
-
 function showErr(msg, ids){
   const e = $("err");
   if(e){ e.textContent = msg; e.classList.add("show"); }
@@ -662,9 +615,7 @@ function sendOrder(){
   const sub = subtotal();
   const del = delivery();
   const tot = sub + del;
-
-  let head = "";
-  let datos = "";
+  let head = "", datos = "";
 
   if(mode==="mesa"){
     const mV = $("f-mesa") ? $("f-mesa").value.trim() : mesa;
@@ -688,19 +639,13 @@ function sendOrder(){
     datos = `*Cliente:* ${nm}\n*Teléfono:* ${tl}\n*Dirección:* ${dr}${rf?"\n*Referencia:* "+rf:""}`;
   }
 
-  const payTxt = {
-    efectivo: "Efectivo",
-    tarjeta: "Débito / Crédito (POS)",
-    transferencia: "Transferencia bancaria"
-  }[payMethod];
-
+  const payTxt = { efectivo:"Efectivo", tarjeta:"Débito / Crédito (POS)", transferencia:"Transferencia bancaria" }[payMethod];
   let payLine = `*Pago:* ${payTxt}`;
   const cash = $("f-cash")?.value;
   if(payMethod==="efectivo" && cash && Number(cash)>0){
     const vuelto = Number(cash) - tot;
     payLine += ` (Paga con ${clp(Number(cash))}${vuelto>=0?", vuelto "+clp(vuelto):""})`;
   }
-
   const nta = $("f-note")?.value.trim();
   const delLine = mode==="domicilio" ? `*Despacho:* ${del===0?"Gratis":clp(del)}` : "";
 
@@ -729,11 +674,17 @@ function sendOrder(){
 
 function renderQR(){
   const base = location.origin + location.pathname;
-  const url = `${base}?mesa=5`;
-  $("qrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(url)}`;
+  const q = slug !== "demo" ? `?c=${slug}&` : `?`;
+  const urlMesa5 = `${base}${q}mesa=5`;
+  $("qrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(urlMesa5)}`;
+  const links = [1, 5].map(n => `<a href="?${slug!=="demo"?"c="+slug+"&":""}mesa=${n}">?mesa=${n}</a>`).join("")
+    + `<a href="?${slug!=="demo"?"c="+slug+"&":""}modo=retiro">?modo=retiro</a>`
+    + `<a href="?${slug!=="demo"?"c="+slug+"&":""}modo=domicilio">?modo=domicilio</a>`
+    + `<a href="qr.html?c=${slug}&mesas=${CFG.mesasDefault||10}">Generar QRs para mesas</a>`;
+  $("qrLinks").innerHTML = links;
 }
 
-/* Inicialización segura */
+renderHeaderYTextos();
 loadState();
 readURL();
 renderCats();
