@@ -1,1929 +1,650 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>El Buen Comer — Menú Digital | Pedidos por WhatsApp</title>
-  <meta name="description" content="Menú digital interactivo de El Buen Comer. Pide para mesa, retiro o domicilio directo por WhatsApp." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23E84A27'/%3E%3Cpath d='M18 34c0-8 6-14 14-14s14 6 14 14H18zm32 0H14v5h36v-5zm-24 9h8v9h-8v-9z' fill='%23fff'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #FAF8F4;
-      --surface: #FFFFFF;
-      --surface-soft: #F4EFE8;
-      --border: #E8E1D7;
-      --text: #1C1917;
-      --muted: #6E665E;
-      --primary: #E84A27;
-      --primary-hover: #CC3B1A;
-      --primary-soft: #FFF1EC;
-      --wa: #16A34A;
-      --wa-hover: #15803D;
-      --amber: #F59E0B;
-      --radius: 18px;
-      --shadow-sm: 0 2px 10px rgba(28, 25, 23, 0.045);
-      --shadow-md: 0 14px 34px rgba(28, 25, 23, 0.10);
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Buen Comer — Menú Digital</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23E84A27'/%3E%3Cpath d='M14 34h36v5H14zm10 8h12v10H24z' fill='%23fff'/%3E%3Cpath d='M18 30c0-9 6-15 14-15s14 6 14 15H18z' fill='%23fff'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF8F4; --card:#FFFFFF; --soft:#F3EDE4; --line:#E7DFD4;
+  --ink:#1C1917; --muted:#6B635B; --brand:#E84A27; --brand-dark:#C73A1A;
+  --brand-soft:#FFF1EC; --wa:#16A34A; --amber:#F59E0B; --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Plus Jakarta Sans',sans-serif;line-height:1.45;padding-bottom:108px}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,textarea{font-family:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.topbar{background:#1C1917;color:#F5F5F4;font-size:12px;padding:8px 14px;text-align:center}
+.topbar strong{color:#FBBF24}
+.topbar a{color:#fff;font-weight:700;margin-left:8px;text-decoration:underline}
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.45;
-      padding-bottom: 112px;
-      -webkit-font-smoothing: antialiased;
-    }
+header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.head-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:50px;height:50px;border-radius:14px;overflow:hidden;flex-shrink:0;box-shadow:0 6px 16px rgba(232,74,39,.25)}
+.logo svg{width:100%;height:100%;display:block}
+h1.name{font-family:'Fraunces',serif;font-size:21px;font-weight:800;line-height:1.1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.open-pill{font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:800;color:#15803D;background:#DCFCE7;padding:3px 9px;border-radius:99px;display:inline-flex;align-items:center;gap:5px}
+.dot{width:7px;height:7px;border-radius:50%;background:#16A34A}
+.meta{font-size:12.5px;color:var(--muted);margin-top:2px;font-weight:600}
+.meta .star{color:#D97706}
+.cart-pill{display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;padding:10px 15px;border-radius:99px;font-weight:800;font-size:13.5px;flex-shrink:0}
+.badge{background:var(--brand);color:#fff;font-size:11.5px;font-weight:800;min-width:21px;height:21px;padding:0 6px;border-radius:99px;display:grid;place-items:center}
 
-    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
-    input, textarea { font-family: inherit; }
+.hero{margin:18px 0;background:linear-gradient(135deg,#241E1A,#5B2C1E);color:#fff;border-radius:20px;padding:24px;display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:center;box-shadow:0 14px 30px rgba(28,25,23,.14)}
+.kicker{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#FDE68A;background:rgba(255,255,255,.12);padding:4px 10px;border-radius:99px;margin-bottom:8px}
+.hero h2{font-family:'Fraunces',serif;font-size:clamp(23px,3vw,32px);line-height:1.12;margin-bottom:8px}
+.hero p{font-size:13.5px;color:#E8DDD4}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:11px}
+.stat b{display:block;font-size:14.5px}
+.stat span{font-size:11.5px;color:#D6C6BA}
 
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:15px;margin-bottom:18px;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+.panel-title{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.mode{background:var(--soft);border:1.5px solid transparent;border-radius:12px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:5px;font-weight:800;font-size:13px;color:var(--muted)}
+.mode svg{width:21px;height:21px}
+.mode small{font-size:11px;font-weight:600}
+.mode.active{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
 
-    /* Barra superior DAYV */
-    .dayv-top {
-      background: #1C1917;
-      color: #F5F5F4;
-      font-size: 12px;
-      padding: 8px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      text-align: center;
-    }
-    .dayv-top strong { color: #FBBF24; }
-    .dayv-top a {
-      color: #fff;
-      font-weight: 700;
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
+.mesa-tip{display:none;margin-top:10px;background:var(--brand-soft);border:1px solid rgba(232,74,39,.28);border-radius:11px;padding:10px 12px;justify-content:space-between;align-items:center;font-size:13px;font-weight:700}
+.mesa-tip strong{color:var(--brand)}
+.mesa-tip button{color:var(--brand);text-decoration:underline;font-weight:800;font-size:12px}
 
-    /* Header */
-    .header {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 40;
-    }
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 12px 0;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-    .brand-logo {
-      width: 50px;
-      height: 50px;
-      border-radius: 15px;
-      overflow: hidden;
-      flex-shrink: 0;
-      box-shadow: 0 6px 16px rgba(232, 74, 39, 0.24);
-    }
-    .brand-logo svg { width: 100%; height: 100%; display: block; }
-    .brand-info { min-width: 0; }
-    .brand-title {
-      font-family: 'Fraunces', serif;
-      font-size: 21px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .status-pill {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 11px;
-      font-weight: 800;
-      color: #15803D;
-      background: #DCFCE7;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #16A34A; }
-    .brand-meta {
-      font-size: 12.5px;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      margin-top: 3px;
-      flex-wrap: wrap;
-      font-weight: 500;
-    }
-    .star { color: #D97706; font-weight: 800; }
+.search-box{position:relative;max-width:420px;margin-bottom:12px}
+.search-box input{width:100%;padding:11px 14px;border-radius:11px;border:1.5px solid var(--line);background:#fff;font-size:14px;outline:none}
+.search-box input:focus{border-color:var(--brand)}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:18px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{white-space:nowrap;padding:8px 15px;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--muted)}
+.cat.active{background:var(--brand);border-color:var(--brand);color:#fff}
 
-    .cart-btn {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--text);
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 13.5px;
-      transition: transform 0.15s ease, background 0.15s ease;
-      flex-shrink: 0;
-    }
-    .cart-btn:hover { background: #33302c; transform: scale(1.02); }
-    .cart-count {
-      background: var(--primary);
-      color: #fff;
-      font-weight: 800;
-      font-size: 11.5px;
-      min-width: 22px;
-      height: 22px;
-      padding: 0 6px;
-      border-radius: 999px;
-      display: grid;
-      place-items: center;
-    }
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 8px rgba(0,0,0,.04);transition:.18s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(0,0,0,.08)}
+.thumb{position:relative;aspect-ratio:16/10;background:var(--soft);overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.tag{position:absolute;top:9px;left:9px;background:rgba(255,255,255,.95);color:var(--ink);font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px}
+.tag.hot{background:var(--brand);color:#fff}
+.body{padding:14px 15px 15px;display:flex;flex-direction:column;flex:1}
+.cat-mini{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--brand);margin-bottom:2px}
+.card h3{font-size:15.5px;font-weight:800;margin-bottom:4px}
+.desc{font-size:12.5px;color:var(--muted);margin-bottom:12px;flex:1}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.price{font-size:16.5px;font-weight:800}
+.add{background:var(--brand-soft);color:var(--brand);border:1px solid rgba(232,74,39,.28);font-weight:800;font-size:12.5px;padding:8px 12px;border-radius:9px}
+.add:hover{background:var(--brand);color:#fff}
+.stepper{display:inline-flex;align-items:center;gap:7px;background:var(--brand);color:#fff;border-radius:9px;padding:4px 6px;font-weight:800;font-size:13px}
+.stepper button{width:24px;height:24px;border-radius:6px;background:rgba(255,255,255,.22);color:#fff;font-weight:800}
 
-    /* Hero banner */
-    .hero {
-      margin: 18px 0 18px;
-      background: linear-gradient(135deg, #241E1A 0%, #3A2C24 65%, #5B2C1E 100%);
-      color: #fff;
-      border-radius: 22px;
-      padding: 24px 26px;
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 20px;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-      box-shadow: var(--shadow-md);
-    }
-    .hero::after {
-      content: "";
-      position: absolute;
-      right: -60px;
-      top: -60px;
-      width: 240px;
-      height: 240px;
-      background: radial-gradient(circle, rgba(232,74,39,0.45) 0%, rgba(232,74,39,0) 70%);
-      pointer-events: none;
-    }
-    .hero-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
-      color: #FDE68A;
-      background: rgba(255,255,255,0.1);
-      padding: 5px 11px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-    .hero h1 {
-      font-family: 'Fraunces', serif;
-      font-size: clamp(24px, 3.2vw, 34px);
-      line-height: 1.12;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-    .hero p {
-      font-size: 13.5px;
-      color: #E7DDD5;
-      max-width: 500px;
-    }
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      position: relative;
-      z-index: 1;
-    }
-    .hero-stat {
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(8px);
-      border-radius: 14px;
-      padding: 12px 13px;
-    }
-    .hero-stat strong { display: block; font-size: 15px; font-weight: 800; color: #fff; }
-    .hero-stat span { font-size: 11.5px; color: #D7C7BC; }
+.qr-card{margin-top:38px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+.qr-card h3{font-family:'Fraunces',serif;font-size:20px;margin-bottom:5px}
+.qr-card p{font-size:13px;color:var(--muted);max-width:560px}
+.qr-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.qr-links a{font-size:12px;font-weight:700;padding:6px 11px;border-radius:8px;background:var(--soft);border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.qr-box{width:140px;height:140px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.qr-box img{width:100%;height:100%;display:block}
 
-    /* Modo selector */
-    .mode-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 22px;
-      box-shadow: var(--shadow-sm);
-    }
-    .mode-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-    .mode-title {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      font-weight: 800;
-    }
-    .mode-helper { font-size: 12px; color: var(--muted); }
-    .mode-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-    .mode-btn {
-      background: var(--surface-soft);
-      border: 1.5px solid transparent;
-      border-radius: 14px;
-      padding: 13px 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--muted);
-      transition: all 0.2s ease;
-    }
-    .mode-btn svg { width: 22px; height: 22px; }
-    .mode-btn small { font-size: 11px; font-weight: 600; color: var(--muted); }
-    .mode-btn:hover { background: #ECE5DC; color: var(--text); }
-    .mode-btn.active {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-      color: var(--primary);
-      box-shadow: 0 4px 14px rgba(232, 74, 39, 0.14);
-    }
-    .mode-btn.active small { color: #B9381B; }
+.foot{margin-top:36px;padding:18px 0;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
-    .mesa-banner {
-      margin-top: 12px;
-      background: var(--primary-soft);
-      border: 1px solid rgba(232, 74, 39, 0.28);
-      border-radius: 12px;
-      padding: 11px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 13.5px;
-      font-weight: 700;
-    }
-    .mesa-banner strong { color: var(--primary); }
-    .link-btn {
-      color: var(--primary);
-      font-size: 12.5px;
-      font-weight: 800;
-      text-decoration: underline;
-    }
+.bottombar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:540px;background:var(--ink);color:#fff;border-radius:15px;padding:11px 14px 11px 17px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:45;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.bottombar small{display:block;font-size:11.5px;color:#C7C0B8}
+.bottombar b{font-size:16.5px}
+.bottombar button{background:var(--brand);color:#fff;font-weight:800;padding:10px 16px;border-radius:10px;font-size:13px}
 
-    /* Buscador y categorías */
-    .menu-controls {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .search-wrap {
-      position: relative;
-      max-width: 420px;
-    }
-    .search-wrap svg {
-      position: absolute;
-      left: 13px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 17px;
-      height: 17px;
-      color: var(--muted);
-    }
-    .search-input {
-      width: 100%;
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 14px 11px 38px;
-      font-size: 14px;
-      color: var(--text);
-      outline: none;
-      transition: border-color 0.15s ease;
-    }
-    .search-input:focus { border-color: var(--primary); }
+.overlay{position:fixed;inset:0;background:rgba(28,25,23,.48);z-index:60;opacity:0;pointer-events:none;transition:.2s}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:100%;max-width:450px;background:#fff;z-index:70;transform:translateX(100%);transition:.25s;display:flex;flex-direction:column;box-shadow:-8px 0 30px rgba(0,0,0,.15)}
+.drawer.open{transform:translateX(0)}
+.d-head{padding:15px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.d-head h4{font-family:'Fraunces',serif;font-size:19px}
+.d-close{width:34px;height:34px;border-radius:9px;background:var(--soft);border:1px solid var(--line);font-size:19px}
+.d-body{flex:1;overflow:auto;padding:15px 18px;display:flex;flex-direction:column;gap:12px}
+.empty{padding:36px 14px;text-align:center;color:var(--muted);font-size:13.5px;border:1.5px dashed var(--line);border-radius:12px}
+.c-item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:9px}
+.c-left{display:flex;align-items:center;gap:9px;min-width:0}
+.c-left img{width:44px;height:44px;border-radius:9px;object-fit:cover;border:1px solid var(--line)}
+.c-name{font-size:13px;font-weight:800}
+.c-sub{font-size:11.5px;color:var(--muted)}
+.q-box{display:flex;align-items:center;gap:6px}
+.q-box button{width:26px;height:26px;border-radius:7px;background:#fff;border:1px solid var(--line);font-weight:800}
+.f-sec{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:9px}
+.f-title{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--brand)}
+.field label{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:3px}
+.field input,.field textarea{width:100%;padding:9px 11px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);font-size:13.5px;outline:none}
+.field input:focus,.field textarea:focus{border-color:var(--brand);background:#fff}
+.field input.err{border-color:#DC2626;background:#FEF2F2}
+.pay-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.pay{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 6px;font-size:11.5px;font-weight:800;color:var(--muted);text-align:center}
+.pay.active{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
+.pay-note{font-size:11.5px;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-top:6px}
+.err-msg{color:#DC2626;font-size:12px;font-weight:700;display:none}
+.err-msg.show{display:block}
+.summary{background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:11px;font-size:12.5px;display:flex;flex-direction:column;gap:5px}
+.s-row{display:flex;justify-content:space-between;color:var(--muted);font-weight:600}
+.s-row.total{border-top:1px dashed var(--line);padding-top:7px;color:var(--ink);font-weight:800;font-size:15.5px}
+.d-foot{padding:14px 18px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:9px}
+.wa-btn{width:100%;background:var(--wa);color:#fff;font-weight:800;font-size:14.5px;padding:13px;border-radius:11px}
+.wa-btn:disabled{background:#D6D3CE;color:#8A847C;cursor:not-allowed}
 
-    .cat-bar {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      scrollbar-width: none;
-    }
-    .cat-bar::-webkit-scrollbar { display: none; }
-    .cat-btn {
-      white-space: nowrap;
-      padding: 9px 16px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--muted);
-      transition: all 0.18s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .cat-btn:hover { border-color: #CFC7BC; color: var(--text); }
-    .cat-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(232, 74, 39, 0.24);
-    }
-    .cat-dot {
-      font-size: 11px;
-      opacity: 0.85;
-      font-weight: 700;
-    }
+.toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%) translateY(10px);background:var(--ink);color:#fff;padding:9px 15px;border-radius:99px;font-size:12.5px;font-weight:700;z-index:90;opacity:0;pointer-events:none;transition:.2s}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-    /* Grid productos */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
-      gap: 18px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-      animation: fadeUp 0.28s ease both;
-    }
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-md);
-      border-color: #D8CFC2;
-    }
-    .card-img-wrap {
-      position: relative;
-      aspect-ratio: 16 / 10;
-      background: var(--surface-soft);
-      overflow: hidden;
-    }
-    .card-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.4s ease;
-      display: block;
-    }
-    .card:hover .card-img { transform: scale(1.04); }
-    .card-tag {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: rgba(255, 255, 255, 0.95);
-      color: var(--text);
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-    }
-    .card-tag.hot { background: var(--primary); color: #fff; }
-
-    .card-body {
-      padding: 15px 16px 16px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-    .card-cat {
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--primary);
-      margin-bottom: 3px;
-    }
-    .card-title {
-      font-size: 16px;
-      font-weight: 800;
-      margin-bottom: 5px;
-      letter-spacing: -0.01em;
-    }
-    .card-desc {
-      font-size: 12.8px;
-      color: var(--muted);
-      margin-bottom: 14px;
-      flex: 1;
-    }
-    .card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: auto;
-    }
-    .price {
-      font-weight: 800;
-      font-size: 17px;
-      color: var(--text);
-      font-variant-numeric: tabular-nums;
-    }
-    .add-btn {
-      background: var(--primary-soft);
-      color: var(--primary);
-      border: 1px solid rgba(232, 74, 39, 0.26);
-      font-weight: 800;
-      font-size: 13px;
-      padding: 8px 13px;
-      border-radius: 10px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: all 0.15s ease;
-    }
-    .add-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .add-btn:active { transform: scale(0.96); }
-
-    .card-qty {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--primary);
-      color: #fff;
-      padding: 4px 6px;
-      border-radius: 10px;
-    }
-    .card-qty button {
-      width: 26px;
-      height: 26px;
-      border-radius: 7px;
-      background: rgba(255,255,255,0.2);
-      color: #fff;
-      font-weight: 800;
-      font-size: 15px;
-      display: grid;
-      place-items: center;
-    }
-    .card-qty span { font-weight: 800; font-size: 13.5px; min-width: 16px; text-align: center; }
-
-    /* Sección QR */
-    .qr-section {
-      margin-top: 44px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 22px;
-      align-items: center;
-      box-shadow: var(--shadow-sm);
-    }
-    .qr-kicker {
-      font-size: 11.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--primary);
-      margin-bottom: 4px;
-    }
-    .qr-title { font-family: 'Fraunces', serif; font-size: 21px; font-weight: 800; margin-bottom: 6px; }
-    .qr-text { font-size: 13.5px; color: var(--muted); max-width: 580px; }
-    .qr-links { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
-    .qr-pill {
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 7px 12px;
-      border-radius: 10px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      color: var(--text);
-      text-decoration: none;
-      transition: all 0.15s ease;
-    }
-    .qr-pill:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
-    .qr-box {
-      background: #fff;
-      padding: 10px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      width: 152px;
-      height: 152px;
-      display: grid;
-      place-items: center;
-    }
-    .qr-box img { width: 100%; height: 100%; display: block; }
-
-    /* Footer */
-    .footer {
-      margin-top: 40px;
-      border-top: 1px solid var(--border);
-      padding: 22px 0 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-    .footer strong { color: var(--text); }
-
-    /* Barra inferior flotante */
-    .mobile-bar {
-      position: fixed;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 28px);
-      max-width: 560px;
-      background: #1C1917;
-      color: #fff;
-      border-radius: 16px;
-      padding: 11px 14px 11px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      z-index: 45;
-      box-shadow: 0 14px 34px rgba(28, 25, 23, 0.28);
-    }
-    .mobile-bar-info { font-size: 12px; color: #C7C1B8; }
-    .mobile-bar-total { font-size: 17px; font-weight: 800; }
-    .mobile-bar-btn {
-      background: var(--primary);
-      color: #fff;
-      font-weight: 800;
-      padding: 11px 17px;
-      border-radius: 11px;
-      font-size: 13.5px;
-      transition: background 0.15s ease;
-    }
-    .mobile-bar-btn:hover { background: var(--primary-hover); }
-
-    /* Overlay + Drawer */
-    .overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(28, 25, 23, 0.48);
-      backdrop-filter: blur(3px);
-      z-index: 60;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.22s ease;
-    }
-    .overlay.open { opacity: 1; pointer-events: auto; }
-
-    .drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      height: 100%;
-      width: 100%;
-      max-width: 455px;
-      background: var(--surface);
-      z-index: 70;
-      transform: translateX(100%);
-      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
-      display: flex;
-      flex-direction: column;
-      box-shadow: -10px 0 40px rgba(0,0,0,0.16);
-    }
-    .drawer.open { transform: translateX(0); }
-    .drawer-head {
-      padding: 16px 18px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .drawer-title { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 800; }
-    .close-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      font-size: 20px;
-      display: grid;
-      place-items: center;
-    }
-
-    .drawer-body {
-      flex: 1;
-      overflow-y: auto;
-      padding: 16px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .empty-cart {
-      text-align: center;
-      padding: 42px 16px;
-      color: var(--muted);
-      font-size: 14px;
-      border: 1.5px dashed var(--border);
-      border-radius: 14px;
-      background: var(--bg);
-    }
-
-    .cart-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      padding: 10px;
-      border-radius: 12px;
-    }
-    .cart-item-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-    .cart-thumb {
-      width: 48px;
-      height: 48px;
-      border-radius: 10px;
-      object-fit: cover;
-      flex-shrink: 0;
-      border: 1px solid var(--border);
-    }
-    .cart-item-name { font-size: 13.5px; font-weight: 800; }
-    .cart-item-price { font-size: 12px; color: var(--muted); }
-    .qty-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .qty-btn {
-      width: 27px;
-      height: 27px;
-      border-radius: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-weight: 800;
-      font-size: 15px;
-      display: grid;
-      place-items: center;
-    }
-    .qty-btn:hover { border-color: var(--primary); color: var(--primary); }
-    .qty-val { font-size: 13px; font-weight: 800; min-width: 16px; text-align: center; }
-
-    .form-section {
-      border-top: 1px solid var(--border);
-      padding-top: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .form-title {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--primary);
-      font-weight: 800;
-    }
-    .field label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-    .field input, .field textarea {
-      width: 100%;
-      background: var(--bg);
-      border: 1.5px solid var(--border);
-      color: var(--text);
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 13.5px;
-      outline: none;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-    .field textarea { resize: vertical; min-height: 64px; }
-    .field input:focus, .field textarea:focus { border-color: var(--primary); background: #fff; }
-    .field input.error { border-color: #DC2626; background: #FEF2F2; }
-    .form-error {
-      color: #DC2626;
-      font-size: 12.5px;
-      font-weight: 700;
-      display: none;
-    }
-    .form-error.show { display: block; }
-
-    /* Métodos de pago */
-    .pay-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-    .pay-option {
-      border: 1.5px solid var(--border);
-      background: var(--bg);
-      border-radius: 11px;
-      padding: 9px 8px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--muted);
-      transition: all 0.15s ease;
-    }
-    .pay-option svg { width: 18px; height: 18px; }
-    .pay-option:hover { border-color: #CFC6BA; color: var(--text); }
-    .pay-option.active {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-    .pay-extra {
-      margin-top: 8px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 11px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .pay-extra input { margin-top: 6px; }
-
-    .summary-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 13px;
-    }
-    .summary-row {
-      display: flex;
-      justify-content: space-between;
-      color: var(--muted);
-      font-weight: 600;
-    }
-    .summary-row.total {
-      border-top: 1px dashed var(--border);
-      padding-top: 8px;
-      margin-top: 4px;
-      color: var(--text);
-      font-weight: 800;
-      font-size: 16px;
-    }
-
-    .drawer-foot {
-      padding: 14px 18px 16px;
-      border-top: 1px solid var(--border);
-      background: var(--surface);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .wa-btn {
-      width: 100%;
-      background: var(--wa);
-      color: #fff;
-      font-weight: 800;
-      font-size: 15px;
-      padding: 14px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: background 0.15s ease;
-    }
-    .wa-btn:hover { background: var(--wa-hover); }
-    .wa-btn:disabled { background: #D6D3CE; color: #8A847C; cursor: not-allowed; }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 92px;
-      left: 50%;
-      transform: translateX(-50%) translateY(12px);
-      background: #1C1917;
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      z-index: 90;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.22s ease;
-      white-space: nowrap;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.22);
-    }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @media (max-width: 720px) {
-      .hero { grid-template-columns: 1fr; padding: 20px; }
-      .qr-section { grid-template-columns: 1fr; text-align: center; justify-items: center; }
-      .qr-links { justify-content: center; }
-      .mode-grid { gap: 7px; }
-      .mode-btn { font-size: 12.5px; padding: 11px 6px; }
-      .brand-title { font-size: 18px; }
-      .pay-grid { grid-template-columns: 1fr; }
-      .pay-option { flex-direction: row; justify-content: center; padding: 10px; }
-    }
-  </style>
+@media(max-width:720px){
+  .hero{grid-template-columns:1fr;padding:19px}
+  .qr-card{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .modes{gap:6px}
+  .mode{font-size:12px;padding:10px 4px}
+  .pay-grid{grid-template-columns:1fr}
+}
+</style>
 </head>
 <body>
 
-  <!-- Franja superior DAYV -->
-  <div class="dayv-top">
-    <span>Demo interactiva creada por <strong>DAYV</strong> · Menús digitales con pedidos a WhatsApp</span>
-    <a href="#qr-demo">Probar QR de mesa</a>
+<div class="topbar">
+  <span>Demo interactiva creada por <strong>DAYV</strong> · Menús digitales con pedidos a WhatsApp</span>
+  <a href="#qr">Ver QR de mesa</a>
+</div>
+
+<header>
+  <div class="wrap head-row">
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#E84A27"/>
+              <stop offset="100%" stop-color="#F59E0B"/>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="15" fill="url(#lg)"/>
+          <path d="M17 34c0-8.5 6-15 15-15s15 6.5 15 15H17z" fill="#fff"/>
+          <rect x="14" y="37" width="36" height="4.5" rx="2" fill="#1C1917" opacity=".85"/>
+          <rect x="23" y="43" width="18" height="10" rx="2" fill="#fff" opacity=".95"/>
+          <path d="M27 13c0-2 1.5-3 1.5-5M32 12c0-2 1.5-3 1.5-5M37 13c0-2 1.5-3 1.5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="name">
+          El Buen Comer
+          <span class="open-pill"><span class="dot"></span> Abierto</span>
+        </h1>
+        <div class="meta">
+          <span class="star">★ 4.9</span> · Cocina chilena casera · <span id="subMeta">Retiro en local · 15–20 min</span>
+        </div>
+      </div>
+    </div>
+    <button class="cart-pill" onclick="openCart(true)">
+      Pedido <span class="badge" id="countBadge">0</span>
+    </button>
   </div>
+</header>
 
-  <!-- HEADER -->
-  <header class="header">
-    <div class="container header-inner">
-      <div class="brand">
-        <div class="brand-logo" id="brandLogo"></div>
-        <div class="brand-info">
-          <div class="brand-title">
-            El Buen Comer
-            <span class="status-pill"><span class="status-dot"></span> Abierto</span>
-          </div>
-          <div class="brand-meta">
-            <span class="star">★ 4.9</span>
-            <span>·</span>
-            <span>Cocina chilena casera</span>
-            <span>·</span>
-            <span id="headerSubtitle">Retiro en local · 15–20 min</span>
-          </div>
-        </div>
-      </div>
+<main class="wrap">
 
-      <button class="cart-btn" onclick="toggleCart(true)">
-        <span>Pedido</span>
-        <span class="cart-count" id="headerCount">0</span>
-      </button>
-    </div>
-  </header>
-
-  <main class="container">
-
-    <!-- HERO -->
-    <section class="hero">
-      <div>
-        <div class="hero-kicker">Cocina de casa · Hecho al momento</div>
-        <h1>El sabor de siempre, pedido directo desde tu mesa o celular.</h1>
-        <p>Empanadas recién horneadas, cazuelas, completos y postres caseros. Sin apps ni comisiones: tu pedido llega ordenado a nuestro WhatsApp.</p>
-      </div>
-      <div class="hero-stats">
-        <div class="hero-stat">
-          <strong>15–20 min</strong>
-          <span>Retiro en local</span>
-        </div>
-        <div class="hero-stat">
-          <strong>30–45 min</strong>
-          <span>Domicilio sector centro</span>
-        </div>
-        <div class="hero-stat">
-          <strong>Despacho $2.500</strong>
-          <span>Gratis sobre $15.000</span>
-        </div>
-        <div class="hero-stat">
-          <strong>0% comisión</strong>
-          <span>Pedido directo por WhatsApp</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- SELECTOR DE MODO -->
-    <section class="mode-panel">
-      <div class="mode-head">
-        <div class="mode-title">¿Cómo quieres tu pedido?</div>
-        <div class="mode-helper">Puedes cambiarlo ahora o al pagar</div>
-      </div>
-      <div class="mode-grid">
-        <button class="mode-btn" id="mode-mesa" onclick="setMode('mesa')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6h5v9"/></svg>
-          Comer aquí
-          <small>Escanear mesa</small>
-        </button>
-        <button class="mode-btn" id="mode-retiro" onclick="setMode('retiro')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-          Retiro
-          <small>15–20 min</small>
-        </button>
-        <button class="mode-btn" id="mode-domicilio" onclick="setMode('domicilio')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-          Domicilio
-          <small>30–45 min</small>
-        </button>
-      </div>
-
-      <div class="mesa-banner" id="mesaBanner" style="display:none;">
-        <div>Estás pidiendo para la <strong id="mesaLabel">Mesa 5</strong></div>
-        <button class="link-btn" onclick="cambiarMesa()">Cambiar mesa</button>
-      </div>
-    </section>
-
-    <!-- BUSCADOR Y CATEGORÍAS -->
-    <div class="menu-controls">
-      <div class="search-wrap">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input
-          id="searchInput"
-          class="search-input"
-          type="search"
-          placeholder="Buscar empanada, cazuela, completo, mote..."
-          oninput="setBusqueda(this.value)"
-        />
-      </div>
-      <div class="cat-bar" id="catBar"></div>
-    </div>
-
-    <!-- GRID -->
-    <section class="grid" id="productGrid"></section>
-
-    <!-- SECCIÓN QR -->
-    <section class="qr-section" id="qr-demo">
-      <div>
-        <div class="qr-kicker">Prueba en tu celular</div>
-        <div class="qr-title">QR real de Mesa 5 (Demo)</div>
-        <p class="qr-text">
-          Así ve el cliente el menú al escanear el QR de su mesa. Entra directo en modo
-          <strong>Comer aquí</strong> con el número de mesa ya puesto en el mensaje de WhatsApp.
-        </p>
-        <div class="qr-links">
-          <a class="qr-pill" href="?mesa=1">Probar ?mesa=1</a>
-          <a class="qr-pill" href="?mesa=5">Probar ?mesa=5</a>
-          <a class="qr-pill" href="?modo=retiro">Probar ?modo=retiro</a>
-          <a class="qr-pill" href="?modo=domicilio">Probar ?modo=domicilio</a>
-        </div>
-      </div>
-      <div class="qr-box">
-        <img id="qrImg" alt="QR Mesa 5" />
-      </div>
-    </section>
-
-    <footer class="footer">
-      <div><strong>El Buen Comer</strong> · Av. Providencia 1234, Santiago · Abierto 12:00 a 23:00</div>
-      <div>Sistema de pedidos por WhatsApp desarrollado por <strong>DAYV</strong></div>
-    </footer>
-
-  </main>
-
-  <!-- BARRA INFERIOR -->
-  <div class="mobile-bar">
+  <section class="hero">
     <div>
-      <div class="mobile-bar-info" id="mobileBarInfo">0 productos</div>
-      <div class="mobile-bar-total" id="mobileBarTotal">$0</div>
+      <span class="kicker">Hecho al momento · Sin comisiones</span>
+      <h2>El sabor de siempre, pedido directo a nuestro WhatsApp.</h2>
+      <p>Empanadas recién horneadas, cazuelas, completos y postres caseros. Elige comer aquí, retiro o domicilio.</p>
     </div>
-    <button class="mobile-bar-btn" onclick="toggleCart(true)">Ver pedido</button>
-  </div>
-
-  <!-- OVERLAY + DRAWER -->
-  <div class="overlay" id="overlay" onclick="toggleCart(false)"></div>
-
-  <aside class="drawer" id="drawer">
-    <div class="drawer-head">
-      <div class="drawer-title">Tu pedido</div>
-      <button class="close-btn" onclick="toggleCart(false)">×</button>
+    <div class="stats">
+      <div class="stat"><b>15–20 min</b><span>Retiro en local</span></div>
+      <div class="stat"><b>30–45 min</b><span>Domicilio sector centro</span></div>
+      <div class="stat"><b>$2.500</b><span>Despacho (gratis +$15.000)</span></div>
+      <div class="stat"><b>0% comisión</b><span>Pedido directo por WhatsApp</span></div>
     </div>
+  </section>
 
-    <div class="drawer-body" id="drawerBody"></div>
-
-    <div class="drawer-foot">
-      <div class="summary-box" id="summaryBox"></div>
-      <button class="wa-btn" id="waBtn" onclick="enviarPedido()">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-        Enviar pedido por WhatsApp
+  <section class="panel">
+    <div class="panel-title">¿Cómo quieres tu pedido?</div>
+    <div class="modes">
+      <button class="mode" id="m-mesa" onclick="setMode('mesa')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6h5v9"/></svg>
+        Comer aquí <small>Mesa</small>
+      </button>
+      <button class="mode" id="m-retiro" onclick="setMode('retiro')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        Retiro <small>15–20 min</small>
+      </button>
+      <button class="mode" id="m-domicilio" onclick="setMode('domicilio')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        Domicilio <small>30–45 min</small>
       </button>
     </div>
-  </aside>
+    <div class="mesa-tip" id="mesaTip">
+      <span>Estás pidiendo para <strong id="mesaTxt">Mesa 5</strong></span>
+      <button onclick="changeTable()">Cambiar mesa</button>
+    </div>
+  </section>
 
-  <div class="toast" id="toast"></div>
+  <div class="search-box">
+    <input id="search" type="search" placeholder="Buscar empanada, cazuela, completo, mote..." oninput="setSearch(this.value)">
+  </div>
+  <div class="cats" id="cats"></div>
 
-  <script>
-    // ==== CONFIGURACIÓN PRINCIPAL ====
-    const WHATSAPP_NUMERO = "56932958468"; // +56 9 3295 8468
-    const DESPACHO_COSTO = 2500;
-    const DESPACHO_GRATIS_DESDE = 15000;
+  <section class="grid" id="grid"></section>
 
-    // Logo vectorial de El Buen Comer
-    document.getElementById("brandLogo").innerHTML = `
-      <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="gLogo" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#E84A27"/>
-            <stop offset="100%" stop-color="#F59E0B"/>
-          </linearGradient>
-        </defs>
-        <rect width="64" height="64" rx="16" fill="url(#gLogo)"/>
-        <path d="M19 33c0-8.5 5.8-15 13-15s13 6.5 13 15H19z" fill="#fff" opacity="0.96"/>
-        <path d="M16 37h32v4H16z" fill="#1C1917" opacity="0.85"/>
-        <path d="M24 43h16v9H24z" fill="#fff" opacity="0.92"/>
-        <circle cx="32" cy="16" r="2.3" fill="#fff" opacity="0.9"/>
-        <path d="M28 13c0-2 1.5-3 1.5-5M32 12c0-2 1.5-3 1.5-5M36 13c0-2 1.5-3 1.5-5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.8"/>
-      </svg>
+  <section class="qr-card" id="qr">
+    <div>
+      <div class="f-title" style="margin-bottom:4px">Prueba en tu celular</div>
+      <h3>QR real de Mesa 5 (Demo)</h3>
+      <p>El cliente escanea el QR de su mesa y entra directo en modo <strong>Comer aquí</strong> con el número de mesa ya puesto en WhatsApp.</p>
+      <div class="qr-links">
+        <a href="?mesa=1&v=2">?mesa=1</a>
+        <a href="?mesa=5&v=2">?mesa=5</a>
+        <a href="?modo=retiro&v=2">?modo=retiro</a>
+        <a href="?modo=domicilio&v=2">?modo=domicilio</a>
+      </div>
+    </div>
+    <div class="qr-box">
+      <img id="qrImg" alt="QR Mesa 5">
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div><strong>El Buen Comer</strong> · Av. Providencia 1234, Santiago · 12:00 a 23:00</div>
+    <div>Menú digital desarrollado por <strong>DAYV</strong></div>
+  </footer>
+
+</main>
+
+<div class="bottombar">
+  <div>
+    <small id="barInfo">0 productos</small>
+    <b id="barTotal">$0</b>
+  </div>
+  <button onclick="openCart(true)">Ver pedido</button>
+</div>
+
+<div class="overlay" id="overlay" onclick="openCart(false)"></div>
+
+<aside class="drawer" id="drawer">
+  <div class="d-head">
+    <h4>Tu pedido</h4>
+    <button class="d-close" onclick="openCart(false)">×</button>
+  </div>
+  <div class="d-body" id="drawerBody"></div>
+  <div class="d-foot">
+    <div class="summary" id="summary"></div>
+    <button class="wa-btn" id="waBtn" onclick="sendOrder()">Enviar pedido por WhatsApp</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const WA_NUM = "56932958468";
+const DELIVERY_COST = 2500;
+const FREE_DELIVERY = 15000;
+
+function svg(s){
+  return "data:image/svg+xml;utf8," + encodeURIComponent(s.trim());
+}
+
+/* Ilustraciones exactas para cada plato */
+const IMGS = {
+  pino: svg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250"><rect width="400" height="250" fill="#F6EFE5"/><ellipse cx="200" cy="210" rx="145" ry="22" fill="#D8C8B4"/><path d="M88 165C82 95 135 62 200 62s118 33 112 103c-5 32-55 42-112 42s-107-10-112-42z" fill="#D98A2B" stroke="#8A4B10" stroke-width="3"/><path d="M104 148c26-42 62-58 100-58s72 16 94 52c-24-24-56-36-94-36s-70 14-100 42z" fill="#FFE2A6" opacity=".75"/><path d="M92 162c28 16 66 18 108 18s80-2 108-18" fill="none" stroke="#8A4B10" stroke-width="3"/><path d="M168 44c-5-12 8-18 4-30M200 40c-5-14 8-20 4-32M232 44c-5-12 8-18 4-30" stroke="#B8A793" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="322" cy="112" r="22" fill="#B91C1C"/><circle cx="322" cy="112" r="15" fill="#DC2626"/><circle cx="318" cy="108" r="3" fill="#FCA5A5"/></svg>`),
+  queso: svg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250"><rect width="400" height="250" fill="#F7F1E7"/><ellipse cx="200" cy="210" rx="140" ry="22" fill="#D8C8B4"/><path d="M108 152c-2-52 34-84 82-82 46 2 86 32 90 82-30 34-142 34-172 0z" fill="#E0A040" stroke="#8A4B10" stroke-width="3"/><path d="M146 106c24 28 72 28 96 0-16-10-80-10-96 0z" fill="#FACC15"/><path d="M180 122c-6 20-14 34-20 48M205 124c5 22 11 36 17 50" stroke="#FDE047" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M120 146c30 18 80 20 132 10" fill="none" stroke="#8A4B10" stroke-width="2.5" stroke-dasharray="6 5"/></svg>`),
+  sopa: svg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250"><rect width="400" height="250" fill="#F8F1E4"/><ellipse cx="190" cy="208" rx="140" ry="22" fill="#D8C8B4"/><ellipse cx="168" cy="152" rx="66" ry="36" fill="#D9821E" stroke="#7C3D09" stroke-width="3"/><ellipse cx="192" cy="128" rx="66" ry="36" fill="#E69A2E" stroke="#7C3D09" stroke-width="3"/><ellipse cx="170" cy="104" rx="66" ry="36" fill="#F2AD46" stroke="#7C3D09" stroke-width="3"/><ellipse cx="170" cy="102" rx="44" ry="20" fill="none" stroke="#8F440B" stroke-width="2.5" stroke-dasharray="5 5"/><ellipse cx="304" cy="152" rx="40" ry="25" fill="#78350F"/><ellipse cx="304" cy="148" rx="35" ry="21" fill="#DC2626"/><circle cx="294" cy="144" r="4" fill="#22C55E"/><circle cx="312" cy="147" r="4" fill="#FDE047"/></svg>`),
+  completo: svg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250"><rect width="400" height="250" fill="#F5EFE6"/><ellipse cx="200" cy="208" rx="155" ry="22" fill="#D8C8B4"/><rect x="72" y="122" width="256" height="78" rx="39" fill="#D48B32" stroke="#8B4B10" stroke-width="3"/><path d="M72 142c0-30 40-46 128-46s128 16 128 46z" fill="#EAB35E" stroke="#8B4B10" stroke-width="3"/><path d="M84 128c30-14 66-20 112-18 52 2 96 10 118 20l-6 18c-34-12-80-16-116-14-46 2-80 8-104 14z" fill="#65A30D"/><path d="M86 146c36 16 80 18 116 16 44-2 80-10 110-18l-4 18c-36 14-84 18-130 14-36-2-68-8-92-14z" fill="#DC2626"/><path d="M92 162c40-18 80-8 112 6 30 12 66 2 108-8" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none"/></svg>`),
+  cazuela: svg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250"><rect width="400" height="250" fill="#F6EFE5"/><ellipse cx="200" cy="210" rx="135" ry="20" fill="#BFA88D"/><path d="M88 122c4 62 44 82 112 82s108-20 112-82z" fill="#A84A24" stroke="#4F200D" stroke-width="3"/><ellipse cx="200" cy="120" rx="112" ry="36" fill="#8E3B1A" stroke="#4F200D" stroke-width="3"/><ellipse cx="200" cy="120" rx="98" ry="28" fill="#E6A035"/><ellipse cx="152" cy="118" rx="25" ry="14" fill="#D97706"/><rect x="194" y="100" width="44" height="20" rx="9" fill="#FACC15"/><ellipse cx="258" cy="122" rx="20" ry="13" fill="#F59E0B"/><path d="M226 128c12-10 26-10 36 0" stroke="#15803D" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M170 80c-6-16 8-24 2-40M204 74c-6-16 8-24 2-40M238 80c-6-16 8-24 2-40" stroke="#C4B29D" stroke-width="3" stroke-linecap="round" fill="none"/></svg>`),
+  lomo: svg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250"><rect width="400" height="250" fill="#F2EBE2"/><ellipse cx="200" cy="206" rx="158" ry="26" fill="#8C7A67" opacity=".5"/><ellipse cx="200" cy="148" rx="152" ry="74" fill="#221E1A"/><path d="M96 130c14-38 92-42 128-18 18 12 14 44-16 56-36 14-104 2-112-38z" fill="#7C341C" stroke="#3B170B" stroke-width="3"/><g fill="#F59E0B"><rect x="228" y="108" width="12" height="62" rx="4" transform="rotate(12 228 108)"/><rect x="246" y="104" width="12" height="66" rx="4" transform="rotate(18 246 104)"/><rect x="264" y="110" width="12" height="58" rx="4" transform="rotate(8 264 110)"/></g><ellipse cx="150" cy="138" rx="24" ry="17" fill="#FFFDF8" stroke="#E5D5BE" stroke-width="2"/><circle cx="150" cy="138" r="10" fill="#F97316"/><ellipse cx="196" cy="150" rx="23" ry="16" fill="#FFFDF8" stroke="#E5D5BE" stroke-width="2"/><circle cx="196" cy="150" r="9" fill="#F97316"/></svg>`),
+  pastel: svg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250"><rect width="400" height="250" fill="#F6EFE5"/><ellipse cx="200" cy="210" rx="140" ry="20" fill="#BFA88D"/><ellipse cx="200" cy="150" rx="132" ry="62" fill="#1F1B18"/><ellipse cx="200" cy="146" rx="114" ry="48" fill="#EAB308" stroke="#854D0E" stroke-width="3"/><path d="M110 146c10-22 46-30 90-30s80 8 90 30c-20 24-56 34-90 34s-70-10-90-34z" fill="#FDE047" opacity=".55"/><path d="M194 102c10-18 30-18 38-8-14-2-22 6-26 20z" fill="#15803D"/></svg>`),
+  bebida: svg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250"><rect width="400" height="250" fill="#F4EFE7"/><ellipse cx="200" cy="206" rx="110" ry="18" fill="#BFA88D"/><rect x="144" y="48" width="74" height="150" rx="13" fill="#DC2626" stroke="#7F1D1D" stroke-width="3"/><ellipse cx="181" cy="48" rx="33" ry="9" fill="#D4D4D8" stroke="#71717A" stroke-width="2"/><path d="M158 58v128" stroke="#FCA5A5" stroke-width="6" stroke-linecap="round" opacity=".45"/><rect x="144" y="104" width="74" height="44" fill="#fff" opacity=".92"/><circle cx="181" cy="126" r="13" fill="#DC2626"/><circle cx="181" cy="126" r="7" fill="#FEF2F2"/></svg>`),
+  mote: svg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250"><rect width="400" height="250" fill="#F6EFE5"/><ellipse cx="200" cy="210" rx="100" ry="18" fill="#BFA88D"/><path d="M142 50h116l-20 156c-2 8-74 8-76 0z" fill="#D97706" stroke="#78350F" stroke-width="3"/><rect x="136" y="44" width="128" height="11" rx="5" fill="#FEF3C7" stroke="#D6B88A" stroke-width="2"/><circle cx="196" cy="150" r="22" fill="#FDBA74" stroke="#C2410C" stroke-width="2.5"/><circle cx="196" cy="150" r="10" fill="#9A3412"/><circle cx="182" cy="174" r="20" fill="#FDBA74" stroke="#C2410C" stroke-width="2.5"/><circle cx="182" cy="174" r="9" fill="#9A3412"/><g fill="#FEF3C7"><circle cx="172" cy="192" r="4.5"/><circle cx="186" cy="196" r="4.5"/><circle cx="200" cy="193" r="4.5"/><circle cx="214" cy="194" r="4.5"/></g></svg>`),
+  jugo: svg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250"><rect width="400" height="250" fill="#F6EFE5"/><ellipse cx="200" cy="210" rx="100" ry="18" fill="#BFA88D"/><path d="M150 64h100l-16 140c-2 8-66 8-68 0z" fill="#E11D48" stroke="#881337" stroke-width="3"/><rect x="142" y="58" width="116" height="10" rx="5" fill="#FEF3C7" stroke="#D6B88A" stroke-width="2"/><path d="M208 58l28-40" stroke="#E84A27" stroke-width="8" stroke-linecap="round"/><circle cx="246" cy="68" r="16" fill="#E11D48"/><path d="M232 56c-10-10-22-10-28-4 12 2 20 10 24 20z" fill="#15803D"/></svg>`),
+  leche: svg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250"><rect width="400" height="250" fill="#F7F0E6"/><ellipse cx="200" cy="210" rx="138" ry="20" fill="#BFA88D"/><ellipse cx="200" cy="180" rx="112" ry="24" fill="#FFFDF9" stroke="#DFCEB8" stroke-width="3"/><path d="M126 142l120-36 36 52-118 36z" fill="#F5D08A" stroke="#A16207" stroke-width="3"/><path d="M126 142l120-36 12 16-120 36z" fill="#9A4B0A"/><path d="M164 194l118-36v12l-118 36z" fill="#D99B52" stroke="#A16207" stroke-width="2"/></svg>`),
+  kuchen: svg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250"><rect width="400" height="250" fill="#F7F0E6"/><ellipse cx="200" cy="210" rx="138" ry="20" fill="#BFA88D"/><ellipse cx="200" cy="184" rx="122" ry="24" fill="#FFFDF9" stroke="#DFCEB8" stroke-width="3"/><path d="M112 172l92-84 102 84-102 26z" fill="#D99B3E" stroke="#854D0E" stroke-width="3"/><path d="M142 164l62-56 72 56-72 20z" fill="#EAB308"/><path d="M154 158h88M168 144h66M182 130h38" stroke="#A16207" stroke-width="3.5" stroke-linecap="round" opacity=".65"/></svg>`)
+};
+
+const MENU = [
+  {id:1, cat:"Entradas", name:"Empanada de pino", desc:"Carne de vacuno picada, cebolla, huevo, aceituna y pasas. Horneada al momento.", price:2500, tag:"Más pedido", hot:true, img:IMGS.pino},
+  {id:2, cat:"Entradas", name:"Empanada de queso", desc:"Queso mantecoso derretido en masa tradicional horneada.", price:2300, img:IMGS.queso},
+  {id:3, cat:"Entradas", name:"Sopaipillas con pebre", desc:"4 sopaipillas de zapallo crujientes con pebre casero.", price:2200, tag:"Casero", img:IMGS.sopa},
+  {id:4, cat:"Principales", name:"Completo italiano", desc:"Vienesa premium, palta, tomate en cubos y mayonesa casera en pan amasado.", price:3200, tag:"Favorito", hot:true, img:IMGS.completo},
+  {id:5, cat:"Principales", name:"Cazuela de vacuno", desc:"Caldo casero con carne, papa, zapallo, choclo, arroz y cilantro.", price:6900, img:IMGS.cazuela},
+  {id:6, cat:"Principales", name:"Lomo a lo pobre", desc:"Lomo a la plancha, papas fritas doradas, cebolla caramelizada y 2 huevos.", price:8900, tag:"Recomendado", img:IMGS.lomo},
+  {id:7, cat:"Principales", name:"Pastel de choclo", desc:"Pino de carne y pollo, aceituna, huevo duro y cubierta dorada de choclo.", price:7200, img:IMGS.pastel},
+  {id:8, cat:"Bebidas", name:"Bebida en lata", desc:"Lata 350 ml bien helada: Coca-Cola, Sprite, Fanta o Bilz.", price:1500, img:IMGS.bebida},
+  {id:9, cat:"Bebidas", name:"Mote con huesillo", desc:"Vaso grande bien helado con mote de trigo y huesillos en su jugo.", price:2000, tag:"Tradicional", img:IMGS.mote},
+  {id:10, cat:"Bebidas", name:"Jugo natural", desc:"Vaso 350 ml: frambuesa, frutilla, mango o chirimoya.", price:2400, img:IMGS.jugo},
+  {id:11, cat:"Postres", name:"Leche asada", desc:"Porción casera con caramelo tradicional y textura cremosa.", price:2200, img:IMGS.leche},
+  {id:12, cat:"Postres", name:"Kuchen de manzana", desc:"Masa quebrada dulce, manzanas con canela y azúcar flor.", price:2800, img:IMGS.kuchen}
+];
+
+let mode = "retiro";
+let mesa = "5";
+let cat = "Todos";
+let q = "";
+let cart = {};
+let payMethod = "efectivo";
+let payWith = "";
+let note = "";
+let client = {name:"", tel:"", dir:"", ref:""};
+const orderCode = "EB-" + Math.floor(1000 + Math.random()*9000);
+
+const $ = id => document.getElementById(id);
+const clp = n => "$" + Math.round(n).toLocaleString("es-CL");
+
+function toast(m){
+  const t = $("toast");
+  t.textContent = m;
+  t.classList.add("show");
+  clearTimeout(window._tt);
+  window._tt = setTimeout(()=>t.classList.remove("show"), 2000);
+}
+
+function readURL(){
+  const p = new URLSearchParams(location.search);
+  if(p.get("mesa")){ mode="mesa"; mesa=p.get("mesa"); }
+  else if(["retiro","domicilio","mesa"].includes(p.get("modo"))){ mode=p.get("modo"); if(mode==="mesa") mesa="5"; }
+}
+
+function setMode(m){ mode=m; render(); }
+function changeTable(){
+  const v = prompt("Número de mesa:", mesa);
+  if(v && v.trim()){ mesa = v.trim(); render(); toast("Mesa cambiada a " + mesa); }
+}
+function setCat(c){ cat=c; renderCats(); renderGrid(); }
+function setSearch(v){ q=v.toLowerCase().trim(); renderGrid(); }
+function setPay(p){ payMethod=p; renderCart(); }
+
+function renderCats(){
+  const list = ["Todos", ...new Set(MENU.map(x=>x.cat))];
+  $("cats").innerHTML = list.map(c=>`
+    <button class="cat ${c===cat?'active':''}" onclick="setCat('${c}')">${c}</button>
+  `).join("");
+}
+
+function filtered(){
+  return MENU.filter(p=>{
+    const okC = cat==="Todos" || p.cat===cat;
+    const okQ = !q || (p.name+" "+p.desc+" "+p.cat).toLowerCase().includes(q);
+    return okC && okQ;
+  });
+}
+
+function renderGrid(){
+  const list = filtered();
+  if(!list.length){
+    $("grid").innerHTML = `<div class="empty" style="grid-column:1/-1">No hay platos para "${q}".</div>`;
+    return;
+  }
+  $("grid").innerHTML = list.map(p=>{
+    const n = cart[p.id]||0;
+    const act = n>0
+      ? `<div class="stepper"><button onclick="changeQty(${p.id},-1)">−</button><span>${n}</span><button onclick="changeQty(${p.id},+1)">+</button></div>`
+      : `<button class="add" onclick="addItem(${p.id})">+ Añadir</button>`;
+    return `
+      <article class="card">
+        <div class="thumb">
+          ${p.tag?`<span class="tag ${p.hot?'hot':''}">${p.tag}</span>`:""}
+          <img src="${p.img}" alt="${p.name}" loading="lazy">
+        </div>
+        <div class="body">
+          <div class="cat-mini">${p.cat}</div>
+          <h3>${p.name}</h3>
+          <p class="desc">${p.desc}</p>
+          <div class="row">
+            <span class="price">${clp(p.price)}</span>
+            ${act}
+          </div>
+        </div>
+      </article>
     `;
+  }).join("");
+}
 
-    // Generador de data-URI SVG limpio
-    function svgImg(svg) {
-      return "data:image/svg+xml;utf8," + encodeURIComponent(svg.trim());
-    }
+function addItem(id){
+  cart[id] = (cart[id]||0)+1;
+  const p = MENU.find(x=>x.id===id);
+  toast(p.name + " añadido");
+  render();
+}
+function changeQty(id,d){
+  if(!cart[id]) return;
+  cart[id]+=d;
+  if(cart[id]<=0) delete cart[id];
+  render();
+}
 
-    // ==== ILUSTRACIONES VECTORIALES FIELES A CADA PLATO ====
-    const IMG = {
-      empPan: svgImg(`
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250">
-          <defs>
-            <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6EFE5"/><stop offset="1" stop-color="#E7D8C3"/></linearGradient>
-            <linearGradient id="crust" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8A94B"/><stop offset="0.55" stop-color="#C97A24"/><stop offset="1" stop-color="#965213"/></linearGradient>
-            <linearGradient id="shine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE5A8" stop-opacity="0.7"/><stop offset="1" stop-color="#FFE5A8" stop-opacity="0"/></linearGradient>
-          </defs>
-          <rect width="400" height="250" fill="url(#bg)"/>
-          <ellipse cx="200" cy="212" rx="155" ry="24" fill="#C9B59A" opacity="0.55"/>
-          <ellipse cx="200" cy="200" rx="142" ry="24" fill="#FFFDF9" stroke="#DFCEB8" stroke-width="3"/>
-          <path d="M90 165 C85 95 135 62 200 62 C265 62 315 95 310 165 C305 195 255 205 200 205 C145 205 95 195 90 165 Z" fill="url(#crust)" stroke="#7C410D" stroke-width="3"/>
-          <path d="M104 150 C128 108 164 90 202 90 C236 90 268 104 292 140 C268 116 236 104 200 104 C164 104 130 120 104 150 Z" fill="url(#shine)"/>
-          <path d="M92 162 Q118 176 145 176 Q172 176 200 178 Q228 176 255 176 Q282 176 308 162" fill="none" stroke="#7C410D" stroke-width="3" stroke-linecap="round"/>
-          <path d="M102 150 Q125 164 150 164 Q175 164 200 166 Q225 164 250 164 Q275 164 298 150" fill="none" stroke="#B56A1E" stroke-width="2.2" stroke-dasharray="5 5"/>
-          <path d="M165 46 C160 34 172 28 168 16 M200 42 C195 28 207 22 203 10 M235 46 C230 34 242 28 238 16" stroke="#B9A894" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.7"/>
-          <circle cx="322" cy="112" r="26" fill="#7C2D12" opacity="0.9"/>
-          <circle cx="322" cy="112" r="21" fill="#B91C1C"/>
-          <circle cx="315" cy="106" r="4" fill="#F87171"/>
-          <circle cx="329" cy="115" r="4" fill="#22C55E"/>
-          <circle cx="318" cy="120" r="3.5" fill="#FDE047"/>
-        </svg>
-      `),
-      empQueso: svgImg(`
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250">
-          <defs>
-            <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7F1E7"/><stop offset="1" stop-color="#E8DAC6"/></linearGradient>
-            <linearGradient id="cheese" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF3B0"/><stop offset="1" stop-color="#F59E0B"/></linearGradient>
-            <linearGradient id="crust2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2BC62"/><stop offset="1" stop-color="#B66B1D"/></linearGradient>
-          </defs>
-          <rect width="400" height="250" fill="url(#bg2)"/>
-          <ellipse cx="200" cy="214" rx="145" ry="22" fill="#C9B59A" opacity="0.55"/>
-          <ellipse cx="200" cy="202" rx="135" ry="22" fill="#FFFDF9" stroke="#DFCEB8" stroke-width="3"/>
-          <path d="M110 152 C108 100 142 68 190 70 C235 72 275 102 280 152 C250 185 145 185 110 152 Z" fill="url(#crust2)" stroke="#7C410D" stroke-width="3"/>
-          <path d="M132 98 C165 110 228 110 260 98 C242 82 214 76 190 76 C164 76 144 84 132 98 Z" fill="#A85E16"/>
-          <path d="M148 106 C172 134 218 134 240 106 C224 96 166 96 148 106 Z" fill="url(#cheese)"/>
-          <path d="M182 122 C176 142 168 158 162 172 M205 124 C210 146 216 160 222 174" stroke="url(#cheese)" stroke-width="9" stroke-linecap="round" fill="none"/>
-          <path d="M162 172 C156 176 152 176 148 172 M222 174 C227 178 232 176 235 172" stroke="#FBBF24" stroke-width="6" stroke-linecap="round" fill="none"/>
-          <path d="M120 146 Q145 162 175 164 Q205 166 235 160 Q260 154 272 144" fill="none" stroke="#7C410D" stroke-width="2.8" stroke-dasharray="6 5"/>
-        </svg>
-      `),
-      sopaipillas: svgImg(`
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250">
-          <defs>
-            <linearGradient id="bg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8F1E4"/><stop offset="1" stop-color="#EBDBC5"/></linearGradient>
-            <radialGradient id="sopa" cx="45%" cy="40%" r="55%"><stop offset="0" stop-color="#F7B955"/><stop offset="0.7" stop-color="#DC7D1E"/><stop offset="1" stop-color="#A4510E"/></radialGradient>
-          </defs>
-          <rect width="400" height="250" fill="url(#bg3)"/>
-          <ellipse cx="195" cy="210" rx="155" ry="24" fill="#C9B59A" opacity="0.55"/>
-          <ellipse cx="190" cy="198" rx="135" ry="22" fill="#FFFDF9" stroke="#DFCEB8" stroke-width="3"/>
-          <ellipse cx="170" cy="152" rx="68" ry="38" fill="url(#sopa)" stroke="#7C3D09" stroke-width="3"/>
-          <ellipse cx="195" cy="128" rx="68" ry="38" fill="url(#sopa)" stroke="#7C3D09" stroke-width="3"/>
-          <ellipse cx="172" cy="102" rx="68" ry="38" fill="url(#sopa)" stroke="#7C3D09" stroke-width="3"/>
-          <ellipse cx="174" cy="100" rx="46" ry="22" fill="none" stroke="#8F440B" stroke-width="2.5" stroke-dasharray="5 5"/>
-          <circle cx="154" cy="94" r="3" fill="#8F440B" opacity="0.7"/>
-          <circle cx="188" cy="96" r="3" fill="#8F440B" opacity="0.7"/>
-          <circle cx="172" cy="108" r="3" fill="#8F440B" opacity="0.7"/>
-          <path d="M135 152 C145 115 168 102 198 106 C175 122 162 145 158 162 Z" fill="#8F3D0A" opacity="0.35"/>
-          <ellipse cx="304" cy="154" rx="44" ry="28" fill="#78350F"/>
-          <ellipse cx="304" cy="150" rx="39" ry="24" fill="#DC2626"/>
-          <circle cx="294" cy="144" r="5" fill="#22C55E"/>
-          <circle cx="314" cy="148" r="5" fill="#EF4444"/>
-          <circle cx="303" cy="158" r="5" fill="#FDE047"/>
-        </svg>
-      `),
-      completo: svgImg(`
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250">
-          <defs>
-            <linearGradient id="bg4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5EFE6"/><stop offset="1" stop-color="#E7D8C3"/></linearGradient>
-            <linearGradient id="bun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3C677"/><stop offset="1" stop-color="#C9822B"/></linearGradient>
-          </defs>
-          <rect width="400" height="250" fill="url(#bg4)"/>
-          <ellipse cx="200" cy="214" rx="165" ry="24" fill="#C9B59A" opacity="0.5"/>
-          <rect x="72" y="122" width="256" height="78" rx="39" fill="url(#bun)" stroke="#8B4B10" stroke-width="3"/>
-          <path d="M72 142 C72 112 112 96 200 96 C288 96 328 112 328 142 Z" fill="#F2C373" stroke="#8B4B10" stroke-width="3"/>
-          <rect x="92" y="114" width="216" height="32" rx="16" fill="#A85514"/>
-          <path d="M84 128 Q130 110 175 128 T270 128 T318 124 L316 144 Q260 152 200 146 Q140 152 84 144 Z" fill="#65A30D"/>
-          <path d="M88 146 Q135 164 205 158 T314 146 L310 164 Q250 178 200 172 Q145 178 90 164 Z" fill="#DC2626"/>
-          <path d="M90 162 Q150 142 205 170 T312 160" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" fill="none"/>
-          <path d="M98 156 Q150 136 205 164 T308 154" stroke="#FEF3C7" stroke-width="3" stroke-linecap="round" fill="none"/>
-          <circle cx="138" cy="152" r="4" fill="#B91C1C"/>
-          <circle cx="196" cy="160" r="4" fill="#B91C1C"/>
-          <circle cx="248" cy="162" r="4" fill="#B91C1C"/>
-        </svg>
-      `),
-      cazuela: svgImg(`
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250">
-          <defs>
-            <linearGradient id="bg5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6EFE5"/><stop offset="1" stop-color="#E5D5BF"/></linearGradient>
-            <linearGradient id="clay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B4532A"/><stop offset="1" stop-color="#6D2E14"/></linearGradient>
-            <linearGradient id="broth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6C35B"/><stop offset="1" stop-color="#D68922"/></linearGradient>
-          </defs>
-          <rect width="400" height="250" fill="url(#bg5)"/>
-          <ellipse cx="200" cy="212" rx="140" ry="20" fill="#B99F82" opacity="0.5"/>
-          <path d="M88 122 C92 184 132 204 200 204 C268 204 308 184 312 122 Z" fill="url(#clay)" stroke="#4F200D" stroke-width="3"/>
-          <ellipse cx="200" cy="120" rx="112" ry="36" fill="#8E3B1A" stroke="#4F200D" stroke-width="3"/>
-          <ellipse cx="200" cy="120" rx="98" ry="28" fill="url(#broth)"/>
-          <ellipse cx="154" cy="118" rx="26" ry="15" fill="#D97706" stroke="#92400E" stroke-width="2"/>
-          <path d="M132 112 C142 102 166 102 176 112" stroke="#FDE68A" stroke-width="4" fill="none"/>
-          <rect x="194" y="98" width="46" height="22" rx="10" fill="#FACC15" stroke="#A16207" stroke-width="2"/>
-          <circle cx="206" cy="109" r="3" fill="#FEF08A"/>
-          <circle cx="218" cy="109" r="3" fill="#FEF08A"/>
-          <circle cx="230" cy="109" r="3" fill="#FEF08A"/>
-          <ellipse cx="260" cy="122" rx="22" ry="14" fill="#F59E0B" stroke="#B45309" stroke-width="2"/>
-          <ellipse cx="166" cy="134" rx="20" ry="11" fill="#E7C9A5" stroke="#9A6B3E" stroke-width="2"/>
-          <path d="M224 128 C236 118 252 118 262 128" stroke="#15803D" stroke-width="5" stroke-linecap="round" fill="none"/>
-          <path d="M168 80 C162 64 176 56 170 40 M202 74 C196 58 210 50 204 34 M236 80 C230 64 244 56 238 40" stroke="#C4B29D" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.75"/>
-        </svg>
-      `),
-      lomo: svgImg(`
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250">
-          <defs>
-            <linearGradient id="bg6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2EBE2"/><stop offset="1" stop-color="#DFD0BC"/></linearGradient>
-            <linearGradient id="steak" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9A4A2A"/><stop offset="1" stop-color="#5B2614"/></linearGradient>
-          </defs>
-          <rect width="400" height="250" fill="url(#bg6)"/>
-          <ellipse cx="200" cy="212" rx="165" ry="26" fill="#8C7A67" opacity="0.45"/>
-          <ellipse cx="200" cy="150" rx="158" ry="76" fill="#1F1B18" stroke="#0E0C0B" stroke-width="5"/>
-          <ellipse cx="200" cy="150" rx="142" ry="64" fill="#2A2420"/>
-          <path d="M96 130 C110 92 188 88 224 112 C242 124 238 156 208 168 C172 182 104 170 96 130 Z" fill="url(#steak)" stroke="#3B170B" stroke-width="3"/>
-          <path d="M122 120 L198 114 M116 136 L206 132 M126 152 L194 150" stroke="#3B170B" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
-          <g fill="#F59E0B">
-            <rect x="225" y="108" width="12" height="64" rx="4" transform="rotate(12 225 108)"/>
-            <rect x="242" y="102" width="12" height="68" rx="4" transform="rotate(18 242 102)"/>
-            <rect x="258" y="110" width="12" height="60" rx="4" transform="rotate(8 258 110)"/>
-            <rect x="274" y="106" width="11" height="62" rx="4" transform="rotate(22 274 106)"/>
-            <rect x="288" y="115" width="10" height="52" rx="4" transform="rotate(-10 288 115)"/>
-          </g>
-          <ellipse cx="152" cy="138" rx="26" ry="19" fill="#FEFDF8" stroke="#E5D5BE" stroke-width="2"/>
-          <circle cx="152" cy="138" r="11" fill="#F97316"/>
-          <ellipse cx="198" cy="150" rx="25" ry="18" fill="#FEFDF8" stroke="#E5D5BE" stroke-width="2"/>
-          <circle cx="198" cy="150" r="10" fill="#F97316"/>
-          <path d="M108 118 C132 104 178 102 212 112" stroke="#B45309" stroke-width="6" stroke-linecap="round" stroke-dasharray="12 6" fill="none" opacity="0.85"/>
-        </svg>
-      `),
-      pastel: svgImg(`
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250">
-          <defs>
-            <linearGradient id="bg7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6EFE5"/><stop offset="1" stop-color="#E5D6C0"/></linearGradient>
-            <radialGradient id="corn" cx="48%" cy="40%" r="55%"><stop offset="0" stop-color="#FDE68A"/><stop offset="0.65" stop-color="#EAB308"/><stop offset="1" stop-color="#A16207"/></radialGradient>
-          </defs>
-          <rect width="400" height="250" fill="url(#bg7)"/>
-          <ellipse cx="200" cy="212" rx="145" ry="22" fill="#B99F82" opacity="0.55"/>
-          <ellipse cx="200" cy="150" rx="135" ry="64" fill="#1F1B18" stroke="#111" stroke-width="4"/>
-          <ellipse cx="200" cy="146" rx="116" ry="50" fill="url(#corn)" stroke="#854D0E" stroke-width="3"/>
-          <path d="M108 146 C118 122 155 114 200 114 C245 114 282 122 292 146 C272 172 236 182 200 182 C164 182 128 172 108 146 Z" fill="#FACC15" opacity="0.55"/>
-          <path d="M138 132 Q165 118 198 122 M205 122 Q238 118 264 136" stroke="#FEF9C3" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.8"/>
-          <circle cx="160" cy="148" r="5" fill="#B45309" opacity="0.55"/>
-          <circle cx="215" cy="156" r="6" fill="#B45309" opacity="0.5"/>
-          <circle cx="244" cy="140" r="4" fill="#B45309" opacity="0.5"/>
-          <path d="M192 104 C202 84 224 84 232 96 C218 94 208 102 204 116 Z" fill="#15803D"/>
-          <path d="M164 88 C158 72 170 64 166 50 M206 82 C200 66 212 58 208 44" stroke="#C4B29D" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.75"/>
-        </svg>
-      `),
-      bebida: svgImg(`
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250">
-          <defs>
-            <linearGradient id="bg8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4EFE7"/><stop offset="1" stop-color="#E2D5C2"/></linearGradient>
-            <linearGradient id="can" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B91C1C"/><stop offset="0.35" stop-color="#EF4444"/><stop offset="0.7" stop-color="#DC2626"/><stop offset="1" stop-color="#7F1D1D"/></linearGradient>
-          </defs>
-          <rect width="400" height="250" fill="url(#bg8)"/>
-          <ellipse cx="200" cy="208" rx="120" ry="18" fill="#B99F82" opacity="0.5"/>
-          <rect x="142" y="46" width="76" height="154" rx="14" fill="url(#can)" stroke="#7F1D1D" stroke-width="3"/>
-          <ellipse cx="180" cy="46" rx="34" ry="9" fill="#D4D4D8" stroke="#71717A" stroke-width="2"/>
-          <path d="M156 56 L156 190" stroke="#FCA5A5" stroke-width="6" stroke-linecap="round" opacity="0.45"/>
-          <path d="M142 104 C165 118 195 118 218 104 L218 148 C195 162 165 162 142 148 Z" fill="#FFFFFF" opacity="0.92"/>
-          <circle cx="180" cy="132" r="15" fill="#DC2626"/>
-          <circle cx="180" cy="132" r="9" fill="#FEF2F2"/>
-          <path d="M196 152 L236 86" stroke="#B91C1C" stroke-width="7" stroke-linecap="round" opacity="0.85"/>
-          <circle cx="180" cy="96" r="3.5" fill="#FEE2E2" opacity="0.8"/>
-          <circle cx="192" cy="172" r="3" fill="#FEE2E2" opacity="0.75"/>
-          <circle cx="166" cy="182" r="4" fill="#FEE2E2" opacity="0.7"/>
-        </svg>
-      `),
-      mote: svgImg(`
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250">
-          <defs>
-            <linearGradient id="bg9" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6EFE5"/><stop offset="1" stop-color="#E4D4BE"/></linearGradient>
-            <linearGradient id="syrup" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F59E0B"/><stop offset="0.5" stop-color="#D97706"/><stop offset="1" stop-color="#92400E"/></linearGradient>
-          </defs>
-          <rect width="400" height="250" fill="url(#bg9)"/>
-          <ellipse cx="200" cy="214" rx="110" ry="18" fill="#B99F82" opacity="0.5"/>
-          <path d="M142 48 L258 48 L238 206 C236 214 164 214 162 206 Z" fill="url(#syrup)" stroke="#78350F" stroke-width="3" opacity="0.92"/>
-          <rect x="136" y="44" width="128" height="12" rx="6" fill="#FEF3C7" stroke="#D6B88A" stroke-width="2"/>
-          <circle cx="196" cy="152" r="24" fill="#FDBA74" stroke="#C2410C" stroke-width="2.5"/>
-          <circle cx="196" cy="152" r="11" fill="#9A3412"/>
-          <circle cx="182" cy="176" r="22" fill="#FDBA74" stroke="#C2410C" stroke-width="2.5"/>
-          <circle cx="182" cy="176" r="10" fill="#9A3412"/>
-          <g fill="#FEF3C7" stroke="#D97706" stroke-width="1.5">
-            <circle cx="172" cy="194" r="5"/>
-            <circle cx="186" cy="198" r="5"/>
-            <circle cx="200" cy="195" r="5"/>
-            <circle cx="214" cy="196" r="5"/>
-            <circle cx="226" cy="192" r="5"/>
-            <circle cx="194" cy="186" r="4.5"/>
-          </g>
-          <rect x="174" y="84" width="26" height="26" rx="4" fill="#FFF" opacity="0.35" transform="rotate(15 174 84)"/>
-          <rect x="208" y="96" width="22" height="22" rx="4" fill="#FFF" opacity="0.3" transform="rotate(-12 208 96)"/>
-          <path d="M196 28 L224 76" stroke="#D6D3D1" stroke-width="5" stroke-linecap="round"/>
-        </svg>
-      `),
-      jugo: svgImg(`
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250">
-          <defs>
-            <linearGradient id="bg10" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6EFE5"/><stop offset="1" stop-color="#E5D6C0"/></linearGradient>
-            <linearGradient id="juice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F43F5E"/><stop offset="0.55" stop-color="#E11D48"/><stop offset="1" stop-color="#9F1239"/></linearGradient>
-          </defs>
-          <rect width="400" height="250" fill="url(#bg10)"/>
-          <ellipse cx="200" cy="212" rx="112" ry="18" fill="#B99F82" opacity="0.5"/>
-          <path d="M150 64 L250 64 L234 204 C232 212 168 212 166 204 Z" fill="url(#juice)" stroke="#881337" stroke-width="3"/>
-          <rect x="142" y="58" width="116" height="10" rx="5" fill="#FEF3C7" stroke="#D6B88A" stroke-width="2"/>
-          <rect x="164" y="76" width="16" height="114" rx="8" fill="#FFF" opacity="0.22"/>
-          <path d="M208 58 L236 18" stroke="#E84A27" stroke-width="8" stroke-linecap="round"/>
-          <circle cx="246" cy="68" r="18" fill="#E11D48" stroke="#881337" stroke-width="2.5"/>
-          <circle cx="242" cy="63" r="4" fill="#FDA4AF"/>
-          <path d="M232 56 C222 44 208 44 202 52 C214 54 222 62 226 72 Z" fill="#15803D"/>
-          <circle cx="186" cy="142" r="7" fill="#FB7185" opacity="0.8"/>
-          <circle cx="206" cy="168" r="8" fill="#FB7185" opacity="0.75"/>
-          <circle cx="198" cy="194" r="6" fill="#FDA4AF" opacity="0.7"/>
-        </svg>
-      `),
-      lecheAsada: svgImg(`
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250">
-          <defs>
-            <linearGradient id="bg11" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7F0E6"/><stop offset="1" stop-color="#E6D7C2"/></linearGradient>
-            <linearGradient id="custard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDE68A"/><stop offset="1" stop-color="#F5D08A"/></linearGradient>
-            <linearGradient id="caramel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B45309"/><stop offset="1" stop-color="#451A03"/></linearGradient>
-          </defs>
-          <rect width="400" height="250" fill="url(#bg11)"/>
-          <ellipse cx="200" cy="214" rx="142" ry="20" fill="#B99F82" opacity="0.5"/>
-          <ellipse cx="200" cy="180" rx="118" ry="26" fill="#FFFDF9" stroke="#DFCEB8" stroke-width="3"/>
-          <path d="M126 142 L246 106 L282 158 L164 194 Z" fill="url(#custard)" stroke="#A16207" stroke-width="3"/>
-          <path d="M126 142 L246 106 L258 122 L138 158 Z" fill="url(#caramel)"/>
-          <path d="M164 194 L282 158 L282 170 L164 206 Z" fill="#D99B52" stroke="#A16207" stroke-width="2"/>
-          <path d="M240 144 C264 152 286 170 304 188" stroke="#78350F" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.75"/>
-          <circle cx="308" cy="190" r="8" fill="#B45309" opacity="0.8"/>
-          <path d="M286 112 L328 122" stroke="#D6D3D1" stroke-width="6" stroke-linecap="round"/>
-          <circle cx="150" cy="140" r="3" fill="#FEF3C7" opacity="0.7"/>
-        </svg>
-      `),
-      kuchen: svgImg(`
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250">
-          <defs>
-            <linearGradient id="bg12" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7F0E6"/><stop offset="1" stop-color="#E5D6C0"/></linearGradient>
-            <linearGradient id="dough" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5D08A"/><stop offset="1" stop-color="#C98B38"/></linearGradient>
-            <linearGradient id="apple" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FDE047"/><stop offset="1" stop-color="#EAB308"/></linearGradient>
-          </defs>
-          <rect width="400" height="250" fill="url(#bg12)"/>
-          <ellipse cx="200" cy="214" rx="142" ry="20" fill="#B99F82" opacity="0.5"/>
-          <ellipse cx="200" cy="184" rx="126" ry="26" fill="#FFFDF9" stroke="#DFCEB8" stroke-width="3"/>
-          <path d="M112 172 L204 88 L306 172 L204 198 Z" fill="url(#dough)" stroke="#854D0E" stroke-width="3"/>
-          <path d="M142 164 L204 108 L276 164 L204 184 Z" fill="url(#apple)"/>
-          <path d="M154 158 L242 158 M168 144 L234 144 M182 130 L216 130" stroke="#A16207" stroke-width="3.5" stroke-linecap="round" opacity="0.65"/>
-          <path d="M142 164 L204 108 L276 164" stroke="#FEF3C7" stroke-width="4" stroke-dasharray="7 6" fill="none"/>
-          <circle cx="232" cy="142" r="3" fill="#FEF9C3"/>
-          <circle cx="196" cy="126" r="3" fill="#FEF9C3"/>
-          <circle cx="264" cy="156" r="3" fill="#FEF9C3"/>
-          <circle cx="298" cy="154" r="18" fill="#FFFDF9" stroke="#E5D5BE" stroke-width="2"/>
-          <path d="M298 140 C302 132 310 132 312 138 C306 138 302 144 298 154 Z" fill="#16A34A"/>
-        </svg>
-      `)
-    };
+function subtotal(){
+  return Object.entries(cart).reduce((s,[id,n])=>{
+    const p = MENU.find(x=>x.id===Number(id));
+    return s + (p?p.price*n:0);
+  },0);
+}
+function delivery(){
+  if(mode!=="domicilio") return 0;
+  return subtotal()>=FREE_DELIVERY ? 0 : DELIVERY_COST;
+}
+function itemCount(){
+  return Object.values(cart).reduce((a,b)=>a+b,0);
+}
 
-    // ==== PRODUCTOS DEMO ====
-    const PRODUCTOS = [
-      {
-        id: 1,
-        categoria: "Entradas",
-        nombre: "Empanada de pino",
-        desc: "Carne de vacuno picada a cuchillo, cebolla, huevo, aceituna y pasas. Masa horneada al momento.",
-        precio: 2500,
-        tag: "Más pedido",
-        hot: true,
-        img: IMG.empPan
-      },
-      {
-        id: 2,
-        categoria: "Entradas",
-        nombre: "Empanada de queso",
-        desc: "Queso mantecoso derretido en masa tradicional horneada al horno de barro.",
-        precio: 2300,
-        img: IMG.empQueso
-      },
-      {
-        id: 3,
-        categoria: "Entradas",
-        nombre: "Sopaipillas con pebre",
-        desc: "4 sopaipillas de zapallo crujientes con pebre casero de tomate, cebolla y cilantro.",
-        precio: 2200,
-        tag: "Casero",
-        img: IMG.sopaipillas
-      },
-      {
-        id: 4,
-        categoria: "Principales",
-        nombre: "Completo italiano",
-        desc: "Vienesa premium, palta molida, tomate en cubos y mayonesa casera en pan amasado.",
-        precio: 3200,
-        tag: "Favorito",
-        hot: true,
-        img: IMG.completo
-      },
-      {
-        id: 5,
-        categoria: "Principales",
-        nombre: "Cazuela de vacuno",
-        desc: "Caldo casero con carne de vacuno, papa, zapallo, choclo, arroz y cilantro fresco.",
-        precio: 6900,
-        img: IMG.cazuela
-      },
-      {
-        id: 6,
-        categoria: "Principales",
-        nombre: "Lomo a lo pobre",
-        desc: "Lomo de vacuno a la plancha, papas fritas doradas, cebolla caramelizada y 2 huevos fritos.",
-        precio: 8900,
-        tag: "Recomendado",
-        img: IMG.lomo
-      },
-      {
-        id: 7,
-        categoria: "Principales",
-        nombre: "Pastel de choclo",
-        desc: "Pino de carne y pollo, aceituna, huevo duro y cubierta dorada de choclo en paila de greda.",
-        precio: 7200,
-        img: IMG.pastel
-      },
-      {
-        id: 8,
-        categoria: "Bebidas",
-        nombre: "Bebida en lata",
-        desc: "Lata 350 ml bien helada: Coca-Cola, Sprite, Fanta o Bilz.",
-        precio: 1500,
-        img: IMG.bebida
-      },
-      {
-        id: 9,
-        categoria: "Bebidas",
-        nombre: "Mote con huesillo",
-        desc: "Vaso grande bien helado con mote de trigo y huesillos en su jugo.",
-        precio: 2000,
-        tag: "Tradicional",
-        img: IMG.mote
-      },
-      {
-        id: 10,
-        categoria: "Bebidas",
-        nombre: "Jugo natural",
-        desc: "Vaso 350 ml: frambuesa, frutilla, mango o chirimoya preparado al momento.",
-        precio: 2400,
-        img: IMG.jugo
-      },
-      {
-        id: 11,
-        categoria: "Postres",
-        nombre: "Leche asada",
-        desc: "Porción casera con caramelo tradicional y textura cremosa.",
-        precio: 2200,
-        img: IMG.lecheAsada
-      },
-      {
-        id: 12,
-        categoria: "Postres",
-        nombre: "Kuchen de manzana",
-        desc: "Masa quebrada dulce, manzanas con canela y azúcar flor.",
-        precio: 2800,
-        img: IMG.kuchen
-      }
-    ];
+function saveInputs(){
+  if($("f-name")) client.name = $("f-name").value;
+  if($("f-tel")) client.tel = $("f-tel").value;
+  if($("f-dir")) client.dir = $("f-dir").value;
+  if($("f-ref")) client.ref = $("f-ref").value;
+  if($("f-note")) note = $("f-note").value;
+  if($("f-cash")) payWith = $("f-cash").value;
+}
 
-    // ==== ESTADO ====
-    let modoActual = "retiro";
-    let mesaActual = "5";
-    let categoriaActual = "Todos";
-    let busquedaActual = "";
-    let carrito = {};
-    let metodoPago = "efectivo"; // efectivo | tarjeta | transferencia
-    let pagoCon = "";
-    let notaPedido = "";
-    let formData = { nombre: "", tel: "", dir: "", ref: "" };
-    let codigoPedido = "EB-" + Math.floor(1000 + Math.random() * 9000);
+function renderCart(){
+  const entries = Object.entries(cart);
+  let html = "";
 
-    // ==== UTILIDADES ====
-    function formatCLP(n) {
-      return "$" + Math.round(n).toLocaleString("es-CL");
-    }
-
-    function mostrarToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.add("show");
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
-    }
-
-    function leerParams() {
-      const params = new URLSearchParams(window.location.search);
-      const mesa = params.get("mesa");
-      const modo = params.get("modo");
-
-      if (mesa) {
-        modoActual = "mesa";
-        mesaActual = mesa;
-      } else if (modo === "retiro" || modo === "domicilio" || modo === "mesa") {
-        modoActual = modo;
-        if (modo === "mesa") mesaActual = "5";
-      } else {
-        modoActual = "retiro";
-      }
-    }
-
-    function cambiarMesa() {
-      const nueva = prompt("Ingresa el número de mesa:", mesaActual);
-      if (nueva && nueva.trim()) {
-        mesaActual = nueva.trim();
-        actualizarUI();
-        mostrarToast("Mesa cambiada a " + mesaActual);
-      }
-    }
-
-    function setMode(modo) {
-      modoActual = modo;
-      actualizarUI();
-    }
-
-    function setCategoria(cat) {
-      categoriaActual = cat;
-      renderCategorias();
-      renderProductos();
-    }
-
-    function setBusqueda(val) {
-      busquedaActual = val.toLowerCase().trim();
-      renderProductos();
-    }
-
-    function setPago(metodo) {
-      metodoPago = metodo;
-      actualizarUI();
-    }
-
-    // ==== RENDER ====
-    function renderCategorias() {
-      const bar = document.getElementById("catBar");
-      const cats = ["Todos", ...new Set(PRODUCTOS.map(p => p.categoria))];
-      bar.innerHTML = cats.map(c => {
-        const count = c === "Todos"
-          ? PRODUCTOS.length
-          : PRODUCTOS.filter(p => p.categoria === c).length;
-        return `
-          <button class="cat-btn ${c === categoriaActual ? 'active' : ''}" onclick="setCategoria('${c}')">
-            ${c} <span class="cat-dot">(${count})</span>
-          </button>
-        `;
-      }).join("");
-    }
-
-    function getProductosFiltrados() {
-      return PRODUCTOS.filter(p => {
-        const okCat = categoriaActual === "Todos" || p.categoria === categoriaActual;
-        const okBusq = !busquedaActual ||
-          p.nombre.toLowerCase().includes(busquedaActual) ||
-          p.desc.toLowerCase().includes(busquedaActual) ||
-          p.categoria.toLowerCase().includes(busquedaActual);
-        return okCat && okBusq;
-      });
-    }
-
-    function renderProductos() {
-      const grid = document.getElementById("productGrid");
-      const lista = getProductosFiltrados();
-
-      if (lista.length === 0) {
-        grid.innerHTML = `<div class="empty-cart" style="grid-column:1/-1;">No encontramos platos con "${busquedaActual}". Prueba con otro término.</div>`;
-        return;
-      }
-
-      grid.innerHTML = lista.map(p => {
-        const qty = carrito[p.id] || 0;
-        const accion = qty > 0
-          ? `
-            <div class="card-qty">
-              <button onclick="cambiarCantidad(${p.id}, -1)" aria-label="Quitar uno">−</button>
-              <span>${qty}</span>
-              <button onclick="cambiarCantidad(${p.id}, +1)" aria-label="Agregar uno">+</button>
+  if(!entries.length){
+    html += `<div class="empty">Tu pedido está vacío.<br>Añade platos del menú para empezar.</div>`;
+  } else {
+    html += entries.map(([id,n])=>{
+      const p = MENU.find(x=>x.id===Number(id));
+      return `
+        <div class="c-item">
+          <div class="c-left">
+            <img src="${p.img}" alt="${p.name}">
+            <div>
+              <div class="c-name">${p.name}</div>
+              <div class="c-sub">${clp(p.price)} c/u · ${clp(p.price*n)}</div>
             </div>
-          `
-          : `
-            <button class="add-btn" onclick="agregarAlCarrito(${p.id})">
-              <span>+</span> Añadir
-            </button>
-          `;
-
-        return `
-          <article class="card">
-            <div class="card-img-wrap">
-              ${p.tag ? `<span class="card-tag ${p.hot ? 'hot' : ''}">${p.tag}</span>` : ""}
-              <img class="card-img" src="${p.img}" alt="${p.nombre}" loading="lazy" />
-            </div>
-            <div class="card-body">
-              <div class="card-cat">${p.categoria}</div>
-              <div class="card-title">${p.nombre}</div>
-              <div class="card-desc">${p.desc}</div>
-              <div class="card-footer">
-                <span class="price">${formatCLP(p.precio)}</span>
-                ${accion}
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    // ==== CARRITO ====
-    function agregarAlCarrito(id) {
-      carrito[id] = (carrito[id] || 0) + 1;
-      const prod = PRODUCTOS.find(p => p.id === id);
-      mostrarToast(`${prod.nombre} añadido`);
-      actualizarUI();
-    }
-
-    function cambiarCantidad(id, delta) {
-      if (!carrito[id]) return;
-      carrito[id] += delta;
-      if (carrito[id] <= 0) delete carrito[id];
-      actualizarUI();
-    }
-
-    function calcularSubtotal() {
-      return Object.entries(carrito).reduce((acc, [id, qty]) => {
-        const prod = PRODUCTOS.find(p => p.id === Number(id));
-        return acc + (prod ? prod.precio * qty : 0);
-      }, 0);
-    }
-
-    function calcularDespacho(subtotal) {
-      if (modoActual !== "domicilio") return 0;
-      if (subtotal >= DESPACHO_GRATIS_DESDE) return 0;
-      return DESPACHO_COSTO;
-    }
-
-    function contarItems() {
-      return Object.values(carrito).reduce((a, b) => a + b, 0);
-    }
-
-    function guardarFormulario() {
-      const n = document.getElementById("inputNombre");
-      const t = document.getElementById("inputTel");
-      const d = document.getElementById("inputDir");
-      const r = document.getElementById("inputRef");
-      const no = document.getElementById("inputNota");
-      const pc = document.getElementById("inputPagoCon");
-
-      if (n) formData.nombre = n.value;
-      if (t) formData.tel = t.value;
-      if (d) formData.dir = d.value;
-      if (r) formData.ref = r.value;
-      if (no) notaPedido = no.value;
-      if (pc) pagoCon = pc.value;
-    }
-
-    function renderCarrito() {
-      const body = document.getElementById("drawerBody");
-      const entries = Object.entries(carrito);
-      const subtotal = calcularSubtotal();
-
-      let html = "";
-
-      if (entries.length === 0) {
-        html += `<div class="empty-cart">Tu pedido está vacío.<br>Añade platos del menú para empezar.</div>`;
-      } else {
-        html += entries.map(([id, qty]) => {
-          const p = PRODUCTOS.find(x => x.id === Number(id));
-          return `
-            <div class="cart-item">
-              <div class="cart-item-left">
-                <img class="cart-thumb" src="${p.img}" alt="${p.nombre}" />
-                <div>
-                  <div class="cart-item-name">${p.nombre}</div>
-                  <div class="cart-item-price">${formatCLP(p.precio)} c/u · ${formatCLP(p.precio * qty)}</div>
-                </div>
-              </div>
-              <div class="qty-controls">
-                <button class="qty-btn" onclick="cambiarCantidad(${p.id}, -1)">−</button>
-                <span class="qty-val">${qty}</span>
-                <button class="qty-btn" onclick="cambiarCantidad(${p.id}, +1)">+</button>
-              </div>
-            </div>
-          `;
-        }).join("");
-      }
-
-      // Formulario según modo
-      html += `<div class="form-section">`;
-
-      if (modoActual === "mesa") {
-        html += `
-          <div class="form-title">Datos para Comer Aquí</div>
-          <div class="field">
-            <label>Número de mesa *</label>
-            <input type="text" id="inputMesa" value="${mesaActual}" oninput="mesaActual=this.value" />
           </div>
-        `;
-      } else if (modoActual === "retiro") {
-        html += `
-          <div class="form-title">Datos para Retiro en local</div>
-          <div class="field">
-            <label>Nombre *</label>
-            <input type="text" id="inputNombre" value="${formData.nombre}" oninput="guardarFormulario()" placeholder="Ej: Juan Pérez" />
+          <div class="q-box">
+            <button onclick="changeQty(${p.id},-1)">−</button>
+            <b>${n}</b>
+            <button onclick="changeQty(${p.id},+1)">+</button>
           </div>
-          <div class="field">
-            <label>Teléfono *</label>
-            <input type="tel" id="inputTel" value="${formData.tel}" oninput="guardarFormulario()" placeholder="Ej: 9 1234 5678" />
-          </div>
-        `;
-      } else {
-        html += `
-          <div class="form-title">Datos para Domicilio</div>
-          <div class="field">
-            <label>Nombre *</label>
-            <input type="text" id="inputNombre" value="${formData.nombre}" oninput="guardarFormulario()" placeholder="Ej: Juan Pérez" />
-          </div>
-          <div class="field">
-            <label>Teléfono *</label>
-            <input type="tel" id="inputTel" value="${formData.tel}" oninput="guardarFormulario()" placeholder="Ej: 9 1234 5678" />
-          </div>
-          <div class="field">
-            <label>Dirección *</label>
-            <input type="text" id="inputDir" value="${formData.dir}" oninput="guardarFormulario()" placeholder="Calle, número, depto" />
-          </div>
-          <div class="field">
-            <label>Referencia (opcional)</label>
-            <input type="text" id="inputRef" value="${formData.ref}" oninput="guardarFormulario()" placeholder="Ej: frente al banco, reja verde" />
-          </div>
-        `;
-      }
-
-      // Método de pago
-      html += `
-        <div class="form-title" style="margin-top:6px;">Método de pago</div>
-        <div class="pay-grid">
-          <button type="button" class="pay-option ${metodoPago === 'efectivo' ? 'active' : ''}" onclick="setPago('efectivo')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
-            Efectivo
-          </button>
-          <button type="button" class="pay-option ${metodoPago === 'tarjeta' ? 'active' : ''}" onclick="setPago('tarjeta')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-            Débito/Crédito
-          </button>
-          <button type="button" class="pay-option ${metodoPago === 'transferencia' ? 'active' : ''}" onclick="setPago('transferencia')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h18M5 6h14M4 14h16v4H4z"/></svg>
-            Transferencia
-          </button>
         </div>
       `;
+    }).join("");
+  }
 
-      if (metodoPago === "efectivo") {
-        html += `
-          <div class="pay-extra">
-            <label>¿Con cuánto pagas? (opcional, para calcular vuelto)</label>
-            <input type="number" id="inputPagoCon" value="${pagoCon}" oninput="guardarFormulario()" placeholder="Ej: 10000" />
-          </div>
-        `;
-      } else if (metodoPago === "tarjeta") {
-        html += `<div class="pay-extra">Aceptamos Redcompra, débito y crédito con POS móvil al recibir o retirar.</div>`;
-      } else {
-        html += `<div class="pay-extra">Te enviaremos los datos bancarios por WhatsApp al confirmar tu pedido.</div>`;
-      }
+  html += `<div class="f-sec">`;
 
-      // Nota para cocina
-      html += `
-        <div class="field" style="margin-top:4px;">
-          <label>Nota para la cocina (opcional)</label>
-          <textarea id="inputNota" oninput="guardarFormulario()" placeholder="Ej: sin mayo, extra palta, poco picante...">${notaPedido}</textarea>
-        </div>
-      `;
+  if(mode==="mesa"){
+    html += `
+      <div class="f-title">Comer aquí</div>
+      <div class="field">
+        <label>Número de mesa *</label>
+        <input id="f-mesa" value="${mesa}" oninput="mesa=this.value">
+      </div>
+    `;
+  } else if(mode==="retiro"){
+    html += `
+      <div class="f-title">Datos para Retiro</div>
+      <div class="field"><label>Nombre *</label><input id="f-name" value="${client.name}" oninput="saveInputs()" placeholder="Ej: Juan Pérez"></div>
+      <div class="field"><label>Teléfono *</label><input id="f-tel" value="${client.tel}" oninput="saveInputs()" placeholder="Ej: 9 1234 5678"></div>
+    `;
+  } else {
+    html += `
+      <div class="f-title">Datos para Domicilio</div>
+      <div class="field"><label>Nombre *</label><input id="f-name" value="${client.name}" oninput="saveInputs()" placeholder="Ej: Juan Pérez"></div>
+      <div class="field"><label>Teléfono *</label><input id="f-tel" value="${client.tel}" oninput="saveInputs()" placeholder="Ej: 9 1234 5678"></div>
+      <div class="field"><label>Dirección *</label><input id="f-dir" value="${client.dir}" oninput="saveInputs()" placeholder="Calle, número, depto"></div>
+      <div class="field"><label>Referencia (opcional)</label><input id="f-ref" value="${client.ref}" oninput="saveInputs()" placeholder="Ej: frente al banco"></div>
+    `;
+  }
 
-      html += `<div class="form-error" id="formError"></div>`;
-      html += `</div>`;
+  html += `
+    <div class="f-title" style="margin-top:4px">Método de pago</div>
+    <div class="pay-grid">
+      <button class="pay ${payMethod==='efectivo'?'active':''}" onclick="setPay('efectivo')">Efectivo</button>
+      <button class="pay ${payMethod==='tarjeta'?'active':''}" onclick="setPay('tarjeta')">Débito/Crédito</button>
+      <button class="pay ${payMethod==='transferencia'?'active':''}" onclick="setPay('transferencia')">Transferencia</button>
+    </div>
+  `;
 
-      body.innerHTML = html;
-    }
+  if(payMethod==="efectivo"){
+    html += `<div class="pay-note"><label>¿Con cuánto pagas? (opcional)</label><input id="f-cash" type="number" value="${payWith}" oninput="saveInputs()" placeholder="Ej: 10000" style="width:100%;margin-top:5px;padding:8px;border-radius:8px;border:1px solid #E7DFD4"></div>`;
+  } else if(payMethod==="tarjeta"){
+    html += `<div class="pay-note">Aceptamos Redcompra, débito y crédito con POS al recibir o retirar.</div>`;
+  } else {
+    html += `<div class="pay-note">Te enviamos los datos bancarios por WhatsApp al confirmar.</div>`;
+  }
 
-    function renderResumen() {
-      const subtotal = calcularSubtotal();
-      const despacho = calcularDespacho(subtotal);
-      const total = subtotal + despacho;
-      const box = document.getElementById("summaryBox");
+  html += `
+    <div class="field" style="margin-top:4px">
+      <label>Nota para la cocina (opcional)</label>
+      <textarea id="f-note" oninput="saveInputs()" placeholder="Ej: sin mayo, extra palta">${note}</textarea>
+    </div>
+    <div class="err-msg" id="err"></div>
+  </div>`;
 
-      const despachoTexto = modoActual !== "domicilio"
-        ? "No aplica"
-        : (despacho === 0 ? "Gratis" : formatCLP(despacho));
+  $("drawerBody").innerHTML = html;
+}
 
-      box.innerHTML = `
-        <div class="summary-row"><span>Subtotal</span><span>${formatCLP(subtotal)}</span></div>
-        <div class="summary-row"><span>Despacho ${modoActual === "domicilio" ? "(sector centro)" : ""}</span><span>${despachoTexto}</span></div>
-        <div class="summary-row total"><span>Total</span><span>${formatCLP(total)}</span></div>
-      `;
-    }
+function renderSummary(){
+  const sub = subtotal();
+  const del = delivery();
+  const tot = sub + del;
+  const delTxt = mode!=="domicilio" ? "No aplica" : (del===0 ? "Gratis" : clp(del));
+  $("summary").innerHTML = `
+    <div class="s-row"><span>Subtotal</span><span>${clp(sub)}</span></div>
+    <div class="s-row"><span>Despacho</span><span>${delTxt}</span></div>
+    <div class="s-row total"><span>Total</span><span>${clp(tot)}</span></div>
+  `;
+}
 
-    function actualizarUI() {
-      ["mesa", "retiro", "domicilio"].forEach(m => {
-        const el = document.getElementById("mode-" + m);
-        if (el) el.classList.toggle("active", modoActual === m);
-      });
+function render(){
+  ["mesa","retiro","domicilio"].forEach(m=>{
+    const el = $("m-"+m);
+    if(el) el.classList.toggle("active", mode===m);
+  });
 
-      const banner = document.getElementById("mesaBanner");
-      const sub = document.getElementById("headerSubtitle");
-      if (modoActual === "mesa") {
-        banner.style.display = "flex";
-        document.getElementById("mesaLabel").textContent = "Mesa " + mesaActual;
-        sub.textContent = "Comer aquí · Mesa " + mesaActual;
-      } else {
-        banner.style.display = "none";
-        sub.textContent = modoActual === "domicilio"
-          ? "Domicilio · 30–45 min"
-          : "Retiro en local · 15–20 min";
-      }
+  if(mode==="mesa"){
+    $("mesaTip").style.display = "flex";
+    $("mesaTxt").textContent = "Mesa " + mesa;
+    $("subMeta").textContent = "Comer aquí · Mesa " + mesa;
+  } else {
+    $("mesaTip").style.display = "none";
+    $("subMeta").textContent = mode==="domicilio" ? "Domicilio · 30–45 min" : "Retiro en local · 15–20 min";
+  }
 
-      const count = contarItems();
-      const subtotal = calcularSubtotal();
-      const despacho = calcularDespacho(subtotal);
-      const total = subtotal + despacho;
+  const cnt = itemCount();
+  const tot = subtotal() + delivery();
+  $("countBadge").textContent = cnt;
+  $("barInfo").textContent = cnt===1 ? "1 producto" : cnt + " productos";
+  $("barTotal").textContent = clp(tot);
+  $("waBtn").disabled = cnt===0;
 
-      document.getElementById("headerCount").textContent = count;
-      document.getElementById("mobileBarInfo").textContent =
-        count === 1 ? "1 producto" : `${count} productos`;
-      document.getElementById("mobileBarTotal").textContent = formatCLP(total);
+  renderGrid();
+  renderCart();
+  renderSummary();
+}
 
-      document.getElementById("waBtn").disabled = count === 0;
+function openCart(v){
+  $("overlay").classList.toggle("open", v);
+  $("drawer").classList.toggle("open", v);
+}
 
-      renderProductos();
-      renderCarrito();
-      renderResumen();
-    }
+function showErr(msg, ids){
+  const e = $("err");
+  if(e){ e.textContent = msg; e.classList.add("show"); }
+  (ids||[]).forEach(id=>{ if($(id)) $(id).classList.add("err"); });
+}
 
-    function toggleCart(open) {
-      document.getElementById("overlay").classList.toggle("open", open);
-      document.getElementById("drawer").classList.toggle("open", open);
-    }
+function sendOrder(){
+  if(!itemCount()) return;
+  if($("err")) $("err").classList.remove("show");
+  ["f-name","f-tel","f-dir","f-mesa"].forEach(id=>{ if($(id)) $(id).classList.remove("err"); });
 
-    function mostrarErrorForm(msg, campos) {
-      const err = document.getElementById("formError");
-      if (err) {
-        err.textContent = msg;
-        err.classList.add("show");
-      }
-      (campos || []).forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.classList.add("error");
-      });
-    }
+  const items = Object.entries(cart).map(([id,n])=>{
+    const p = MENU.find(x=>x.id===Number(id));
+    return `• ${n}x ${p.name} — ${clp(p.price*n)}`;
+  }).join("\n");
 
-    function enviarPedido() {
-      const count = contarItems();
-      if (count === 0) return;
+  const sub = subtotal();
+  const del = delivery();
+  const tot = sub + del;
 
-      const errEl = document.getElementById("formError");
-      if (errEl) errEl.classList.remove("show");
-      ["inputNombre", "inputTel", "inputDir", "inputMesa"].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.classList.remove("error");
-      });
+  let head = "";
+  let datos = "";
 
-      const lineasProductos = Object.entries(carrito).map(([id, qty]) => {
-        const p = PRODUCTOS.find(x => x.id === Number(id));
-        return `• ${qty}x ${p.nombre} — ${formatCLP(p.precio * qty)}`;
-      }).join("\n");
+  if(mode==="mesa"){
+    const mV = $("f-mesa") ? $("f-mesa").value.trim() : mesa;
+    if(!mV){ showErr("Indica tu número de mesa.", ["f-mesa"]); return; }
+    head = `*NUEVO PEDIDO ${orderCode}*\n*Modo:* Comer aquí (Mesa ${mV})`;
+  } else if(mode==="retiro"){
+    const nm = $("f-name")?.value.trim();
+    const tl = $("f-tel")?.value.trim();
+    if(!nm || !tl){ showErr("Completa nombre y teléfono para retiro.", ["f-name","f-tel"]); return; }
+    head = `*NUEVO PEDIDO ${orderCode}*\n*Modo:* Retiro en local`;
+    datos = `*Cliente:* ${nm}\n*Teléfono:* ${tl}`;
+  } else {
+    const nm = $("f-name")?.value.trim();
+    const tl = $("f-tel")?.value.trim();
+    const dr = $("f-dir")?.value.trim();
+    const rf = $("f-ref")?.value.trim();
+    if(!nm || !tl || !dr){ showErr("Completa nombre, teléfono y dirección.", ["f-name","f-tel","f-dir"]); return; }
+    head = `*NUEVO PEDIDO ${orderCode}*\n*Modo:* Domicilio`;
+    datos = `*Cliente:* ${nm}\n*Teléfono:* ${tl}\n*Dirección:* ${dr}${rf?"\n*Referencia:* "+rf:""}`;
+  }
 
-      const subtotal = calcularSubtotal();
-      const despacho = calcularDespacho(subtotal);
-      const total = subtotal + despacho;
+  const payTxt = {
+    efectivo: "Efectivo",
+    tarjeta: "Débito / Crédito (POS)",
+    transferencia: "Transferencia bancaria"
+  }[payMethod];
 
-      let encabezado = "";
-      let datosCliente = "";
+  let payLine = `*Pago:* ${payTxt}`;
+  const cash = $("f-cash")?.value;
+  if(payMethod==="efectivo" && cash && Number(cash)>0){
+    const vuelto = Number(cash) - tot;
+    payLine += ` (Paga con ${clp(Number(cash))}${vuelto>=0?", vuelto "+clp(vuelto):""})`;
+  }
 
-      if (modoActual === "mesa") {
-        const inputMesa = document.getElementById("inputMesa");
-        const mesaFinal = inputMesa && inputMesa.value.trim() ? inputMesa.value.trim() : mesaActual;
-        if (!mesaFinal) {
-          mostrarErrorForm("Indica el número de mesa.", ["inputMesa"]);
-          return;
-        }
-        encabezado = `*NUEVO PEDIDO ${codigoPedido}*\n*Modo:* Comer aquí (Mesa ${mesaFinal})`;
-      } else if (modoActual === "retiro") {
-        const nombre = (document.getElementById("inputNombre")?.value || "").trim();
-        const tel = (document.getElementById("inputTel")?.value || "").trim();
-        if (!nombre || !tel) {
-          mostrarErrorForm("Completa tu nombre y teléfono para retiro.", ["inputNombre", "inputTel"]);
-          return;
-        }
-        encabezado = `*NUEVO PEDIDO ${codigoPedido}*\n*Modo:* Retiro en local`;
-        datosCliente = `*Cliente:* ${nombre}\n*Teléfono:* ${tel}`;
-      } else {
-        const nombre = (document.getElementById("inputNombre")?.value || "").trim();
-        const tel = (document.getElementById("inputTel")?.value || "").trim();
-        const dir = (document.getElementById("inputDir")?.value || "").trim();
-        const ref = (document.getElementById("inputRef")?.value || "").trim();
-        if (!nombre || !tel || !dir) {
-          mostrarErrorForm("Completa nombre, teléfono y dirección para domicilio.", ["inputNombre", "inputTel", "inputDir"]);
-          return;
-        }
-        encabezado = `*NUEVO PEDIDO ${codigoPedido}*\n*Modo:* Domicilio`;
-        datosCliente = `*Cliente:* ${nombre}\n*Teléfono:* ${tel}\n*Dirección:* ${dir}${ref ? "\n*Referencia:* " + ref : ""}`;
-      }
+  const nta = $("f-note")?.value.trim();
+  const delLine = mode==="domicilio" ? `*Despacho:* ${del===0?"Gratis":clp(del)}` : "";
 
-      const pagoLabels = {
-        efectivo: "Efectivo",
-        tarjeta: "Débito / Crédito (POS al recibir/retirar)",
-        transferencia: "Transferencia bancaria"
-      };
-      let lineaPago = `*Pago:* ${pagoLabels[metodoPago]}`;
-      if (metodoPago === "efectivo" && pagoCon && Number(pagoCon) > 0) {
-        const vuelto = Number(pagoCon) - total;
-        lineaPago += ` (Paga con ${formatCLP(Number(pagoCon))}${vuelto >= 0 ? `, vuelto ${formatCLP(vuelto)}` : ""})`;
-      }
+  const msg = [
+    head, datos, "",
+    "*Detalle:*", items, "",
+    `*Subtotal:* ${clp(sub)}`,
+    delLine,
+    `*Total a pagar:* ${clp(tot)}`,
+    payLine,
+    nta ? `\n*Nota cocina:* ${nta}` : ""
+  ].filter(Boolean).join("\n");
 
-      const notaFinal = (document.getElementById("inputNota")?.value || "").trim();
-      const lineaDespacho = modoActual === "domicilio"
-        ? `*Despacho:* ${despacho === 0 ? "Gratis" : formatCLP(despacho)}`
-        : "";
+  toast("Abriendo WhatsApp...");
+  window.open(`https://wa.me/${WA_NUM}?text=${encodeURIComponent(msg)}`, "_blank");
+}
 
-      const mensaje = [
-        encabezado,
-        datosCliente,
-        "",
-        "*Detalle del pedido:*",
-        lineasProductos,
-        "",
-        `*Subtotal:* ${formatCLP(subtotal)}`,
-        lineaDespacho,
-        `*Total a pagar:* ${formatCLP(total)}`,
-        lineaPago,
-        notaFinal ? `\n*Nota cocina:* ${notaFinal}` : ""
-      ].filter(Boolean).join("\n");
+function renderQR(){
+  const base = location.origin + location.pathname;
+  const url = `${base}?mesa=5`;
+  $("qrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(url)}`;
+}
 
-      const url = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensaje)}`;
-      mostrarToast("Abriendo WhatsApp...");
-      window.open(url, "_blank");
-    }
-
-    function actualizarQR() {
-      const base = window.location.origin + window.location.pathname;
-      const urlMesa5 = `${base}?mesa=5`;
-      const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(urlMesa5)}`;
-      document.getElementById("qrImg").src = qrUrl;
-    }
-
-    leerParams();
-    renderCategorias();
-    actualizarQR();
-    actualizarUI();
-  </script>
+readURL();
+renderCats();
+renderQR();
+render();
+</script>
 </body>
 </html>
